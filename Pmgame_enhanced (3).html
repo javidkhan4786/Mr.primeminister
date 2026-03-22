@@ -1,0 +1,2033 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>श्रीमान प्रधानमंत्री</title>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d1117;
+  --surface: #161b22;
+  --surface2: #21262d;
+  --border: #30363d;
+  --text: #e6edf3;
+  --muted: #8b949e;
+  --eco: #f0b429;
+  --app: #58a6ff;
+  --sec: #f85149;
+  --env: #3fb950;
+  --eco-dark: #7d5f0b;
+  --app-dark: #1a4a7d;
+  --sec-dark: #7d1f1c;
+  --env-dark: #1a5c24;
+  --card-bg: #f5efe6;
+  --card-text: #1a1208;
+  --stamp-red: #c0392b;
+  --stamp-green: #27ae60;
+  --glow-eco: rgba(240,180,41,0.3);
+  --glow-app: rgba(88,166,255,0.3);
+  --glow-sec: rgba(248,81,73,0.3);
+  --glow-env: rgba(63,185,80,0.3);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Tiro Devanagari Hindi', serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(58,100,170,0.12), transparent),
+    radial-gradient(ellipse 60% 40% at 80% 110%, rgba(63,185,80,0.06), transparent),
+    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.015'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ====== HEADER ====== */
+.header {
+  width: 100%;
+  max-width: 540px;
+  padding: 18px 20px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 1;
+  border-bottom: 1px solid var(--border);
+}
+
+.title-block { display: flex; flex-direction: column; }
+
+.title-eyebrow {
+  font-family: 'Tiro Devanagari Hindi', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.title-main {
+  font-family: 'Tiro Devanagari Hindi', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.title-main span { color: var(--eco); }
+
+.days-badge {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 14px;
+  text-align: center;
+}
+
+.days-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1;
+}
+
+.days-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+/* ====== STATS BAR ====== */
+.stats-panel {
+  width: 100%;
+  max-width: 540px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding: 12px 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.stat-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transition: border-color 0.3s;
+}
+
+.stat-item.danger { border-color: var(--sec); box-shadow: 0 0 12px var(--glow-sec); }
+.stat-item.warning { border-color: var(--eco); }
+
+.stat-header {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  justify-content: center;
+}
+
+.stat-icon { font-size: 1rem; }
+.stat-name {
+  font-size: 0.55rem;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  font-family: 'Tiro Devanagari Hindi', serif;
+}
+
+.stat-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.bar-track {
+  width: 100%;
+  height: 6px;
+  background: var(--surface2);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+#fill-eco { background: var(--eco); }
+#fill-app { background: var(--app); }
+#fill-sec { background: var(--sec); }
+#fill-env { background: var(--env); }
+
+/* ====== CARD AREA ====== */
+.card-area {
+  flex: 1;
+  width: 100%;
+  max-width: 540px;
+  padding: 10px 20px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.card-stack {
+  position: relative;
+  width: 100%;
+}
+
+.card-stack::before,
+.card-stack::after {
+  content: '';
+  position: absolute;
+  background: var(--card-bg);
+  border-radius: 12px;
+  opacity: 0.4;
+}
+
+.card-stack::before {
+  top: -8px; left: 5px; right: 5px; bottom: 8px;
+  transform: rotate(-1.5deg);
+  background: #e8e0d4;
+}
+
+.card-stack::after {
+  top: -4px; left: 2px; right: 2px; bottom: 4px;
+  transform: rotate(0.8deg);
+  background: #ede7dc;
+}
+
+.card {
+  background: var(--card-bg);
+  color: var(--card-text);
+  width: 100%;
+  border-radius: 12px;
+  padding: 28px 24px 24px;
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5), 0 2px 8px rgba(0,0,0,0.3);
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"),
+    linear-gradient(145deg, #f8f1e6, #ede6d8);
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(26,18,8,0.12);
+}
+
+.advisor-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  font-size: 1.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(26,18,8,0.08);
+  flex-shrink: 0;
+  border: 2px solid rgba(26,18,8,0.12);
+}
+
+.advisor-info { flex: 1; }
+
+.advisor-role {
+  font-size: 0.6rem;
+  letter-spacing: 0.05em;
+  color: #7a6a52;
+  margin-bottom: 2px;
+  font-family: 'Tiro Devanagari Hindi', serif;
+}
+
+.advisor-name {
+  font-family: 'Tiro Devanagari Hindi', serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--card-text);
+  line-height: 1.2;
+}
+
+.priority-badge {
+  font-size: 0.52rem;
+  letter-spacing: 0.08em;
+  padding: 3px 8px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-family: 'Tiro Devanagari Hindi', serif;
+  white-space: nowrap;
+}
+
+.priority-urgent { background: #fdecea; color: #c0392b; border: 1px solid #f1a1a0; }
+.priority-normal { background: #eaf4fb; color: #2980b9; border: 1px solid #a8d4ef; }
+.priority-low    { background: #eafaf1; color: #1e8449; border: 1px solid #a2d9b0; }
+
+.card-body { margin-bottom: 18px; }
+
+.card-subject {
+  font-family: 'Tiro Devanagari Hindi', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  color: #7a6a52;
+  margin-bottom: 8px;
+}
+
+.card-text {
+  font-size: 1.1rem;
+  line-height: 1.65;
+  color: var(--card-text);
+  font-weight: 400;
+  font-family: 'Tiro Devanagari Hindi', serif;
+}
+
+/* Impact preview pills */
+.impact-preview {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.impact-tag {
+  font-size: 0.6rem;
+  letter-spacing: 0.05em;
+  padding: 3px 8px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-family: 'Tiro Devanagari Hindi', serif;
+}
+
+/* Stamp overlay */
+.stamp {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-family: 'Tiro Devanagari Hindi', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 4px;
+  border-width: 3px;
+  border-style: solid;
+  transform: rotate(-12deg);
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+  letter-spacing: 0.05em;
+}
+
+.stamp.approve { border-color: var(--stamp-green); color: var(--stamp-green); }
+.stamp.reject  { border-color: var(--stamp-red);   color: var(--stamp-red); }
+.stamp.visible { opacity: 0.85; }
+
+/* ====== CONTROLS ====== */
+.controls {
+  width: 100%;
+  max-width: 540px;
+  padding: 10px 20px 10px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  position: relative;
+  z-index: 1;
+}
+
+.btn {
+  padding: 14px 20px;
+  font-family: 'Tiro Devanagari Hindi', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 0.12s, box-shadow 0.12s, filter 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0.12) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.btn-reject {
+  background: linear-gradient(145deg, #c0392b, #96281b);
+  color: #fff;
+  box-shadow: 0 4px 0 #6e1c11, 0 4px 20px rgba(192,57,43,0.3);
+}
+
+.btn-reject:hover { filter: brightness(1.1); }
+.btn-reject:active { transform: translateY(4px); box-shadow: 0 0 0 #6e1c11; }
+
+.btn-approve {
+  background: linear-gradient(145deg, #27ae60, #1e8449);
+  color: #fff;
+  box-shadow: 0 4px 0 #145a32, 0 4px 20px rgba(39,174,96,0.3);
+}
+
+.btn-approve:hover { filter: brightness(1.1); }
+.btn-approve:active { transform: translateY(4px); box-shadow: 0 0 0 #145a32; }
+
+.btn-icon { font-size: 1.2rem; }
+
+/* ====== CARD ANIMATIONS ====== */
+@keyframes slideInUp {
+  from { transform: translateY(40px) rotate(1deg); opacity: 0; }
+  to   { transform: translateY(0) rotate(0deg); opacity: 1; }
+}
+
+@keyframes slideOutUp {
+  from { transform: translateY(0); opacity: 1; }
+  to   { transform: translateY(-80px) rotate(-3deg); opacity: 0; }
+}
+
+.card.entering { animation: slideInUp 0.4s cubic-bezier(0.34, 1.4, 0.64, 1) forwards; }
+.card.leaving  { animation: slideOutUp 0.3s ease-in forwards; }
+
+/* ====== CONSEQUENCE TOAST ====== */
+.toast-area {
+  position: fixed;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  z-index: 200;
+  pointer-events: none;
+}
+
+.toast {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 0.8rem;
+  font-family: 'Tiro Devanagari Hindi', serif;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.25s, transform 0.25s;
+  white-space: nowrap;
+}
+
+.toast.show { opacity: 1; transform: translateY(0); }
+.toast.pos { border-color: var(--env); color: var(--env); }
+.toast.neg { border-color: var(--sec); color: var(--sec); }
+
+/* ====== GAME OVER ====== */
+#game-over {
+  position: fixed;
+  inset: 0;
+  background: rgba(13,17,23,0.97);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px;
+  z-index: 300;
+  backdrop-filter: blur(8px);
+}
+
+.game-over-crest {
+  font-size: 4rem;
+  margin-bottom: 16px;
+  animation: bounce 0.8s ease;
+}
+
+@keyframes bounce {
+  0%   { transform: scale(0); }
+  60%  { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+.game-over-title {
+  font-family: 'Tiro Devanagari Hindi', serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--sec);
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+
+.game-over-sub {
+  font-family: 'Tiro Devanagari Hindi', serif;
+  font-style: italic;
+  color: var(--muted);
+  font-size: 1.1rem;
+  margin-bottom: 24px;
+}
+
+.game-over-days {
+  font-family: 'Playfair Display', serif;
+  font-size: 4rem;
+  font-weight: 900;
+  color: var(--text);
+  line-height: 1;
+}
+
+.game-over-days-label {
+  color: var(--muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  font-family: 'Tiro Devanagari Hindi', serif;
+  margin-bottom: 20px;
+}
+
+.death-reason {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 24px;
+  font-size: 1rem;
+  line-height: 1.7;
+  max-width: 420px;
+  margin-bottom: 28px;
+  color: var(--muted);
+  font-family: 'Tiro Devanagari Hindi', serif;
+}
+
+.btn-restart {
+  font-family: 'Tiro Devanagari Hindi', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background: linear-gradient(145deg, #3498db, #2575b5);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 14px 36px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #1a5285, 0 4px 20px rgba(52,152,219,0.3);
+  transition: filter 0.2s, transform 0.12s, box-shadow 0.12s;
+}
+
+.btn-restart:hover { filter: brightness(1.1); }
+.btn-restart:active { transform: translateY(4px); box-shadow: 0 0 0 #1a5285; }
+
+/* ====== INTRO SCREEN ====== */
+#intro-screen {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px;
+  z-index: 400;
+}
+
+.intro-seal { font-size: 5rem; margin-bottom: 20px; animation: pulse 2s ease infinite; }
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.05); }
+}
+
+.intro-title {
+  font-family: 'Tiro Devanagari Hindi', serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+
+.intro-title em { color: var(--eco); font-style: normal; }
+
+.intro-sub {
+  color: var(--muted);
+  font-style: italic;
+  font-size: 1.1rem;
+  margin-bottom: 30px;
+  font-family: 'Tiro Devanagari Hindi', serif;
+}
+
+.intro-stats-guide {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  max-width: 340px;
+  margin-bottom: 30px;
+}
+
+.guide-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  text-align: left;
+}
+
+.guide-icon { font-size: 1.4rem; margin-bottom: 4px; }
+.guide-name {
+  font-family: 'Tiro Devanagari Hindi', serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+.guide-desc { font-size: 0.7rem; color: var(--muted); line-height: 1.4; font-family: 'Tiro Devanagari Hindi', serif; }
+
+.btn-start {
+  font-family: 'Tiro Devanagari Hindi', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  background: linear-gradient(145deg, #f0b429, #c68a0f);
+  color: #1a0f00;
+  border: none;
+  border-radius: 10px;
+  padding: 16px 48px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #7d5f0b, 0 4px 20px rgba(240,180,41,0.4);
+  transition: filter 0.2s, transform 0.12s, box-shadow 0.12s;
+}
+
+.btn-start:hover { filter: brightness(1.05); }
+.btn-start:active { transform: translateY(4px); box-shadow: 0 0 0 #7d5f0b; }
+
+/* ====== ACHIEVEMENT POPUP ====== */
+.achievement {
+  position: fixed;
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: linear-gradient(135deg, #f0b429, #c68a0f);
+  color: #1a0f00;
+  border-radius: 12px;
+  padding: 12px 24px;
+  font-family: 'Tiro Devanagari Hindi', serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 250;
+  opacity: 0;
+  transition: opacity 0.3s, transform 0.3s;
+  white-space: nowrap;
+  box-shadow: 0 4px 20px rgba(240,180,41,0.4);
+  pointer-events: none;
+}
+
+.achievement.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ====== WARRIOR VICTORY SCREEN ====== */
+#warrior-win {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at center, #1a0a00 0%, #0d0500 100%);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px;
+  z-index: 500;
+  overflow: hidden;
+}
+
+#warrior-win::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 50%, rgba(240,180,41,0.15), transparent),
+    radial-gradient(ellipse 40% 40% at 20% 20%, rgba(255,100,0,0.1), transparent),
+    radial-gradient(ellipse 40% 40% at 80% 80%, rgba(255,200,0,0.1), transparent);
+  pointer-events: none;
+  animation: auraPulse 3s ease infinite;
+}
+
+@keyframes auraPulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+.warrior-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.warrior-particle {
+  position: absolute;
+  bottom: -10px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  animation: floatUp linear infinite;
+  opacity: 0;
+}
+
+@keyframes floatUp {
+  0%   { transform: translateY(0) scale(1); opacity: 0.8; }
+  100% { transform: translateY(-110vh) scale(0.2); opacity: 0; }
+}
+
+.warrior-crest {
+  font-size: 5rem;
+  margin-bottom: 10px;
+  animation: crownBounce 1s cubic-bezier(0.34, 1.8, 0.64, 1) forwards;
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 0 20px rgba(240,180,41,0.8));
+}
+
+@keyframes crownBounce {
+  0%   { transform: scale(0) rotate(-20deg); opacity: 0; }
+  60%  { transform: scale(1.3) rotate(5deg); }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.warrior-title {
+  font-family: 'Tiro Devanagari Hindi', serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #ffd700, #ff8c00, #ffd700);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 2s linear infinite, slideInTitle 0.8s 0.3s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+  line-height: 1.2;
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes shimmer {
+  to { background-position: 200% center; }
+}
+
+@keyframes slideInTitle {
+  from { transform: translateY(30px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+.warrior-subtitle {
+  font-family: 'Tiro Devanagari Hindi', serif;
+  font-size: 1rem;
+  color: #f0b429;
+  font-style: italic;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 1;
+  opacity: 0;
+  animation: fadeIn 0.5s 0.7s forwards;
+  letter-spacing: 0.05em;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+.warrior-days-box {
+  background: rgba(240,180,41,0.1);
+  border: 2px solid rgba(240,180,41,0.5);
+  border-radius: 16px;
+  padding: 20px 40px;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 1;
+  opacity: 0;
+  animation: fadeIn 0.5s 1s forwards;
+}
+
+.warrior-days-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 4.5rem;
+  font-weight: 900;
+  color: #ffd700;
+  line-height: 1;
+  text-shadow: 0 0 30px rgba(255,215,0,0.6);
+}
+
+.warrior-days-label {
+  font-family: 'Tiro Devanagari Hindi', serif;
+  font-size: 0.85rem;
+  color: rgba(240,180,41,0.7);
+  letter-spacing: 0.1em;
+}
+
+.warrior-message {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(240,180,41,0.3);
+  border-radius: 14px;
+  padding: 18px 24px;
+  font-family: 'Tiro Devanagari Hindi', serif;
+  font-size: 1rem;
+  line-height: 1.8;
+  color: #e6d5b8;
+  max-width: 420px;
+  margin-bottom: 24px;
+  position: relative;
+  z-index: 1;
+  opacity: 0;
+  animation: fadeIn 0.5s 1.3s forwards;
+}
+
+.warrior-badges {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+  position: relative;
+  z-index: 1;
+  flex-wrap: wrap;
+  justify-content: center;
+  opacity: 0;
+  animation: fadeIn 0.5s 1.6s forwards;
+}
+
+.warrior-badge {
+  background: rgba(240,180,41,0.15);
+  border: 1px solid rgba(240,180,41,0.4);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-family: 'Tiro Devanagari Hindi', serif;
+  font-size: 0.75rem;
+  color: #f0b429;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.warrior-btn-row {
+  display: flex;
+  gap: 12px;
+  position: relative;
+  z-index: 1;
+  opacity: 0;
+  animation: fadeIn 0.5s 1.9s forwards;
+}
+
+.btn-warrior-continue {
+  font-family: 'Tiro Devanagari Hindi', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  background: linear-gradient(145deg, #f0b429, #c68a0f);
+  color: #1a0f00;
+  border: none;
+  border-radius: 10px;
+  padding: 14px 30px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #7d5f0b, 0 4px 20px rgba(240,180,41,0.5);
+  transition: filter 0.2s, transform 0.12s, box-shadow 0.12s;
+  letter-spacing: 0.04em;
+}
+
+.btn-warrior-continue:hover { filter: brightness(1.1); }
+.btn-warrior-continue:active { transform: translateY(4px); box-shadow: 0 0 0 #7d5f0b; }
+
+.btn-warrior-restart {
+  font-family: 'Tiro Devanagari Hindi', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  background: rgba(255,255,255,0.08);
+  color: #e6d5b8;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 10px;
+  padding: 14px 30px;
+  cursor: pointer;
+  transition: filter 0.2s, background 0.2s;
+  letter-spacing: 0.04em;
+}
+
+.btn-warrior-restart:hover { background: rgba(255,255,255,0.14); }
+</style>
+</head>
+<body>
+
+<!-- INTRO SCREEN -->
+<div id="intro-screen">
+  <div class="intro-seal">🏛️</div>
+  <div class="intro-title">श्रीमान <em>प्रधानमंत्री</em></div>
+  <div class="intro-sub">देश का भविष्य आपके हाथों में है।</div>
+
+  <div class="intro-stats-guide">
+    <div class="guide-item">
+      <div class="guide-icon">💰</div>
+      <div class="guide-name">अर्थव्यवस्था</div>
+      <div class="guide-desc">वित्त स्थिर रखें। दिवालियापन या कॉर्पोरेट कब्ज़ा आपको हटा देगा।</div>
+    </div>
+    <div class="guide-item">
+      <div class="guide-icon">👥</div>
+      <div class="guide-name">जनसमर्थन</div>
+      <div class="guide-desc">जनता को खुश रखें। समर्थन शून्य हुआ तो क्रांति होगी।</div>
+    </div>
+    <div class="guide-item">
+      <div class="guide-icon">🛡️</div>
+      <div class="guide-name">सुरक्षा</div>
+      <div class="guide-desc">व्यवस्था बनाए रखें। कमज़ोर सेना खतरनाक, अत्यधिक शक्ति तख्तापलट को बुलावा।</div>
+    </div>
+    <div class="guide-item">
+      <div class="guide-icon">🌿</div>
+      <div class="guide-name">पर्यावरण</div>
+      <div class="guide-desc">पारिस्थितिकी संतुलन रखें। प्रकृति नष्ट हुई तो देश बर्बाद।</div>
+    </div>
+  </div>
+
+  <button class="btn-start" onclick="startGame()">कार्यभार संभालें</button>
+
+  <div style="margin-top: 28px; font-family: 'Tiro Devanagari Hindi', serif; font-size: 0.75rem; color: #8b949e; letter-spacing: 0.06em; display: flex; flex-direction: column; align-items: center; gap: 4px;">
+    <div style="width: 40px; height: 1px; background: linear-gradient(90deg, transparent, #30363d, transparent); margin-bottom: 4px;"></div>
+    <span style="font-style: italic;">निर्मित एवं परिकल्पित</span>
+    <span style="font-size: 1rem; font-weight: 700; color: #f0b429; letter-spacing: 0.08em; font-style: normal;">✍️ Javid Khan</span>
+    <div style="width: 40px; height: 1px; background: linear-gradient(90deg, transparent, #30363d, transparent); margin-top: 4px;"></div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="title-block">
+    <div class="title-eyebrow">कार्यालय —</div>
+    <div class="title-main">प्रधान <span>मंत्री</span></div>
+  </div>
+  <div class="days-badge">
+    <div class="days-number" id="days">0</div>
+    <div class="days-label">दिन पद पर</div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-panel">
+  <div class="stat-item" id="stat-eco">
+    <div class="stat-header"><span class="stat-icon">💰</span><span class="stat-name">अर्थ.</span></div>
+    <div class="stat-value" id="val-eco">50</div>
+    <div class="bar-track"><div id="fill-eco" class="bar-fill" style="width:50%"></div></div>
+  </div>
+  <div class="stat-item" id="stat-app">
+    <div class="stat-header"><span class="stat-icon">👥</span><span class="stat-name">समर्थन</span></div>
+    <div class="stat-value" id="val-app">50</div>
+    <div class="bar-track"><div id="fill-app" class="bar-fill" style="width:50%"></div></div>
+  </div>
+  <div class="stat-item" id="stat-sec">
+    <div class="stat-header"><span class="stat-icon">🛡️</span><span class="stat-name">सुरक्षा</span></div>
+    <div class="stat-value" id="val-sec">50</div>
+    <div class="bar-track"><div id="fill-sec" class="bar-fill" style="width:50%"></div></div>
+  </div>
+  <div class="stat-item" id="stat-env">
+    <div class="stat-header"><span class="stat-icon">🌿</span><span class="stat-name">पर्यावरण</span></div>
+    <div class="stat-value" id="val-env">50</div>
+    <div class="bar-track"><div id="fill-env" class="bar-fill" style="width:50%"></div></div>
+  </div>
+</div>
+
+<!-- CONTROLS (above card) -->
+<div class="controls">
+  <button class="btn btn-reject" id="btn-no" onclick="makeDecision('no')">
+    <span class="btn-icon">✗</span> अस्वीकार
+  </button>
+  <button class="btn btn-approve" id="btn-yes" onclick="makeDecision('yes')">
+    <span class="btn-icon">✓</span> स्वीकार
+  </button>
+</div>
+
+<!-- CARD AREA -->
+<div class="card-area">
+  <div class="card-stack">
+    <div id="dilemma-card" class="card">
+      <div class="stamp" id="stamp">स्वीकृत</div>
+      <div class="card-top">
+        <div class="advisor-avatar" id="card-avatar">🏛️</div>
+        <div class="advisor-info">
+          <div class="advisor-role" id="card-role">मुख्य सलाहकार</div>
+          <div class="advisor-name" id="card-sender">स्वागत ब्रीफिंग</div>
+        </div>
+        <div class="priority-badge priority-normal" id="card-priority">अत्यावश्यक</div>
+      </div>
+      <div class="card-body">
+        <div class="card-subject">सरकारी नोट</div>
+        <div class="card-text" id="card-problem">स्वागत है, प्रधानमंत्री जी। देश आपके नेतृत्व की प्रतीक्षा कर रहा है। क्या आप कार्यभार संभालने के लिए तैयार हैं?</div>
+      </div>
+      <div class="impact-preview" id="impact-preview"></div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST AREA -->
+<div class="toast-area" id="toast-area"></div>
+
+<!-- ACHIEVEMENT -->
+<div class="achievement" id="achievement">🏅 <span id="achievement-text"></span></div>
+
+<!-- GAME OVER -->
+<div id="game-over">
+  <div class="game-over-crest">🏚️</div>
+  <div class="game-over-title">सत्ता से बेदखल!</div>
+  <div class="game-over-sub">आपका कार्यकाल समाप्त हो गया।</div>
+  <div class="game-over-days" id="go-days">0</div>
+  <div class="game-over-days-label">दिन पद पर रहे</div>
+  <div class="death-reason" id="go-reason">देश पतन की ओर चला गया।</div>
+  <button class="btn-restart" onclick="location.reload()">🗳️ दोबारा चुनाव लड़ें</button>
+</div>
+
+<!-- WARRIOR VICTORY SCREEN (100 days) -->
+<div id="warrior-win">
+  <div class="warrior-particles" id="warrior-particles"></div>
+  <div class="warrior-crest">👑</div>
+  <div class="warrior-title">योद्धा प्रधानमंत्री!</div>
+  <div class="warrior-subtitle">— १०० दिन की फौलादी विजय —</div>
+  <div class="warrior-days-box">
+    <div class="warrior-days-number">100</div>
+    <div class="warrior-days-label">दिन सत्ता पर अडिग</div>
+  </div>
+  <div class="warrior-message">
+    🔥 वाह! आपने वो कर दिखाया जो कम ही नेता कर पाते हैं!<br>
+    तूफ़ानों से लड़े, षड्यंत्रों को मात दी, और देश को थामे रखा।<br><br>
+    <strong style="color:#ffd700;">आप सच्चे योद्धा नेता हैं — जय हिन्द! 🇮🇳⚔️</strong>
+  </div>
+  <div class="warrior-badges">
+    <div class="warrior-badge">⚔️ शूरवीर</div>
+    <div class="warrior-badge">🔥 लौहपुरुष</div>
+    <div class="warrior-badge">🦁 सिंह-हृदय</div>
+    <div class="warrior-badge">🏆 विजेता</div>
+  </div>
+  <div class="warrior-btn-row">
+    <button class="btn-warrior-continue" onclick="continueAfterWin()">⚔️ शासन जारी रखें</button>
+    <button class="btn-warrior-restart" onclick="location.reload()">🗳️ नया कार्यकाल</button>
+  </div>
+</div>
+
+<script>
+// ======== GAME STATE ========
+let stats = { eco: 50, app: 50, sec: 50, env: 50 };
+let days = 0;
+let currentEvent = null;
+let usedIndices = [];
+let canClick = true;
+let warriorWinShown = false;
+
+// ======== AUDIO ENGINE (Web Audio API) ========
+let audioCtx = null;
+
+function getAudioCtx() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  return audioCtx;
+}
+
+function playTone(freq, type, duration, gain, delay=0) {
+  try {
+    const ctx = getAudioCtx();
+    const osc = ctx.createOscillator();
+    const gainNode = ctx.createGain();
+    osc.connect(gainNode);
+    gainNode.connect(ctx.destination);
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+    gainNode.gain.setValueAtTime(0, ctx.currentTime + delay);
+    gainNode.gain.linearRampToValueAtTime(gain, ctx.currentTime + delay + 0.02);
+    gainNode.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+    osc.start(ctx.currentTime + delay);
+    osc.stop(ctx.currentTime + delay + duration + 0.01);
+  } catch(e) {}
+}
+
+function soundApprove() {
+  // Satisfying upward chime
+  playTone(440, 'sine', 0.15, 0.3);
+  playTone(550, 'sine', 0.15, 0.25, 0.1);
+  playTone(660, 'sine', 0.25, 0.2, 0.2);
+}
+
+function soundReject() {
+  // Low dull thud
+  playTone(220, 'sawtooth', 0.15, 0.3);
+  playTone(180, 'sawtooth', 0.2, 0.2, 0.12);
+}
+
+function soundDanger() {
+  // Urgent warning buzz
+  playTone(300, 'square', 0.1, 0.2);
+  playTone(280, 'square', 0.1, 0.2, 0.12);
+  playTone(260, 'square', 0.15, 0.2, 0.24);
+}
+
+function soundAchievement() {
+  // Little fanfare
+  [523, 659, 784, 1047].forEach((f, i) => playTone(f, 'sine', 0.2, 0.25, i * 0.1));
+}
+
+function soundGameOver() {
+  // Descending doom
+  playTone(300, 'sawtooth', 0.3, 0.4);
+  playTone(240, 'sawtooth', 0.3, 0.35, 0.3);
+  playTone(180, 'sawtooth', 0.5, 0.3, 0.6);
+}
+
+function soundWarriorWin() {
+  // Epic victory fanfare
+  const melody = [523,659,784,1047,784,1047,1319];
+  melody.forEach((f, i) => playTone(f, 'sine', 0.3, 0.35, i * 0.12));
+  // Bass undertone
+  [130, 165, 196].forEach((f, i) => playTone(f, 'triangle', 0.4, 0.2, i * 0.12));
+}
+
+function soundCardSlide() {
+  // Soft whoosh
+  playTone(800, 'sine', 0.08, 0.1);
+  playTone(500, 'sine', 0.1, 0.08, 0.05);
+}
+
+function soundToastPos() {
+  playTone(880, 'sine', 0.1, 0.15);
+}
+
+function soundToastNeg() {
+  playTone(220, 'triangle', 0.12, 0.15);
+}
+const achievements = {
+  30:  '30 दिन सफलतापूर्वक पूरे!',
+  100: '100 दिन — फौलादी इरादे',
+  200: '200 दिन — कुशल राजनेता',
+  365: 'एक पूरा वर्ष सत्ता में!',
+  500: '500 दिन — महान नेता'
+};
+
+// ======== EVENTS DATABASE ========
+const events = [
+  // === अर्थव्यवस्था ===
+  { sender:"वित्त मंत्री", role:"वित्त मंत्रालय", avatar:"💼", priority:"urgent",
+    text:"राष्ट्रीय कर्ज़ तेज़ी से बढ़ रहा है। क्या हमें बजट संतुलन के लिए बड़े कॉर्पोरेट घरानों पर भारी कर लगाना चाहिए?",
+    yes:{eco:15,app:10,sec:0,env:0}, no:{eco:-15,app:-10,sec:0,env:5} },
+  { sender:"रिज़र्व बैंक गवर्नर", role:"केंद्रीय बैंक", avatar:"🏦", priority:"urgent",
+    text:"महंगाई 9% तक पहुँच गई है। अर्थव्यवस्था ठंडी करने के लिए ब्याज दरें तेज़ी से बढ़ाएं, भले ही मंदी का खतरा हो?",
+    yes:{eco:10,app:-15,sec:0,env:0}, no:{eco:-10,app:5,sec:0,env:0} },
+  { sender:"व्यापार मंत्री", role:"व्यापार मंत्रालय", avatar:"📦", priority:"normal",
+    text:"एक प्रमुख व्यापारिक देश मुक्त व्यापार समझौते की पेशकश कर रहा है, लेकिन इससे हमारा कपड़ा उद्योग बर्बाद हो जाएगा।",
+    yes:{eco:20,app:-10,sec:0,env:-5}, no:{eco:-10,app:10,sec:0,env:5} },
+  { sender:"टेक अरबपति", role:"निजी क्षेत्र", avatar:"💻", priority:"normal",
+    text:"अगर आप मेरी AI कंपनी को नियंत्रण-मुक्त करें तो मैं एक विशाल टेक हब बनाऊंगा जो अरबों का टैक्स देगा।",
+    yes:{eco:25,app:5,sec:-15,env:-5}, no:{eco:-10,app:5,sec:10,env:0} },
+  { sender:"वित्त मंत्री", role:"वित्त मंत्रालय", avatar:"💼", priority:"urgent",
+    text:"शेयर बाजार धराशायी हो रहा है। क्या हमें बड़े बैंकों को बचाने के लिए ₹4 लाख करोड़ सरकारी पैसा लगाना चाहिए?",
+    yes:{eco:20,app:-20,sec:0,env:0}, no:{eco:-25,app:10,sec:0,env:0} },
+  { sender:"मज़दूर संघ नेता", role:"श्रम महासंघ", avatar:"✊", priority:"normal",
+    text:"मज़दूर 30% न्यूनतम वेतन वृद्धि की माँग कर रहे हैं। उद्योगपतियों का कहना है इससे बड़े पैमाने पर छंटनी होगी।",
+    yes:{eco:-15,app:25,sec:0,env:0}, no:{eco:10,app:-20,sec:5,env:0} },
+  { sender:"कृषि लॉबी", role:"कृषि उद्योग", avatar:"🌾", priority:"normal",
+    text:"किसान सस्ते विदेशी आयात से मुकाबले के लिए भारी सब्सिडी चाहते हैं।",
+    yes:{eco:-20,app:15,sec:0,env:-5}, no:{eco:10,app:-15,sec:0,env:5} },
+  { sender:"वित्त मंत्री", role:"वित्त मंत्रालय", avatar:"💼", priority:"low",
+    text:"एक सॉवरेन वेल्थ फंड हमारी राष्ट्रीय एयरलाइन का 40% खरीदना चाहता है। मुनाफ़ेदार है पर नियंत्रण कम होगा।",
+    yes:{eco:20,app:-5,sec:-10,env:0}, no:{eco:-5,app:5,sec:10,env:0} },
+  { sender:"बुनियादी ढांचा मंत्री", role:"इंफ्रास्ट्रक्चर मंत्रालय", avatar:"🏗️", priority:"normal",
+    text:"एक निजी कंसोर्टियम हाई-स्पीड रेल बनाएगा — लेकिन वे 99 साल का एकाधिकार चाहते हैं।",
+    yes:{eco:15,app:10,sec:0,env:5}, no:{eco:-10,app:-5,sec:0,env:0} },
+  { sender:"पर्यटन बोर्ड", role:"पर्यटन प्राधिकरण", avatar:"🗼", priority:"low",
+    text:"एक कैसीनो रिसॉर्ट डेवलपर 50,000 नौकरियों का वादा करते हुए मेगा-रिसॉर्ट बनाना चाहता है, लेकिन समुद्री तट चाहिए।",
+    yes:{eco:25,app:0,sec:0,env:-20}, no:{eco:-5,app:5,sec:0,env:10} },
+
+  // === सैन्य एवं सुरक्षा ===
+  { sender:"सेनाध्यक्ष", role:"सशस्त्र बल कमान", avatar:"🎖️", priority:"urgent",
+    text:"पड़ोसी देश अपनी सेना मज़बूत कर रहे हैं। हमें तुरंत रक्षा बजट दोगुना करना होगा।",
+    yes:{eco:-20,app:-5,sec:25,env:-10}, no:{eco:10,app:5,sec:-20,env:0} },
+  { sender:"पुलिस महानिदेशक", role:"राष्ट्रीय पुलिस", avatar:"👮", priority:"urgent",
+    text:"अपराध बढ़ रहा है। क्या हम सभी नागरिकों पर सैन्य-स्तरीय निगरानी तैनात कर सकते हैं?",
+    yes:{eco:-5,app:-25,sec:30,env:0}, no:{eco:0,app:15,sec:-15,env:0} },
+  { sender:"ख़ुफ़िया निदेशक", role:"राज्य ख़ुफ़िया", avatar:"🕵️", priority:"urgent",
+    text:"राजधानी में आतंकी सेल की खबर है। क्या बिना वारंट के बड़े पैमाने पर जासूसी की अनुमति दें?",
+    yes:{eco:0,app:-20,sec:25,env:0}, no:{eco:0,app:10,sec:-15,env:0} },
+  { sender:"रक्षा मंत्री", role:"रक्षा मंत्रालय", avatar:"🛡️", priority:"normal",
+    text:"सेना सीमा निगरानी के लिए सशस्त्र ड्रोन चाहती है। आलोचक कहते हैं यह क्षेत्रीय तनाव बढ़ाएगा।",
+    yes:{eco:-15,app:-5,sec:20,env:-5}, no:{eco:5,app:5,sec:-10,env:0} },
+  { sender:"सेनाध्यक्ष", role:"सशस्त्र बल कमान", avatar:"🎖️", priority:"urgent",
+    text:"एक विद्रोही गुट ने सीमावर्ती कस्बा कब्ज़ा कर लिया है। क्या आप सैन्य कार्रवाई की अनुमति देंगे?",
+    yes:{eco:-10,app:-5,sec:20,env:-5}, no:{eco:0,app:-10,sec:-20,env:0} },
+  { sender:"साइबर सुरक्षा प्रमुख", role:"राष्ट्रीय साइबर सेल", avatar:"💻", priority:"urgent",
+    text:"किसी विदेशी राष्ट्र ने हमारे पावर ग्रिड पर साइबर हमला किया। क्या हम भी जवाबी साइबर हमला करें?",
+    yes:{eco:-5,app:10,sec:15,env:0}, no:{eco:0,app:-5,sec:-10,env:0} },
+  { sender:"सीमा सुरक्षा बल", role:"सीमा एजेंसी", avatar:"🚧", priority:"normal",
+    text:"दक्षिणी सीमा पर ड्रग तस्करी 80% बढ़ी है। क्या सीमा का सैन्यीकरण किया जाए?",
+    yes:{eco:-10,app:-10,sec:20,env:-5}, no:{eco:0,app:5,sec:-15,env:0} },
+  { sender:"पुलिस आयुक्त", role:"राष्ट्रीय पुलिस", avatar:"👮", priority:"normal",
+    text:"पुलिस संघ शहरी बलों के लिए बख्तरबंद वाहन और स्वचालित हथियार माँग रहे हैं।",
+    yes:{eco:-10,app:-15,sec:20,env:0}, no:{eco:5,app:10,sec:-10,env:0} },
+  { sender:"ख़ुफ़िया निदेशक", role:"राज्य ख़ुफ़िया", avatar:"🕵️", priority:"urgent",
+    text:"एक जासूस दुश्मन देश को राज़ बेचते हुए पकड़ा गया। क्या उसे सार्वजनिक रूप से मृत्युदंड दिया जाए?",
+    yes:{eco:0,app:-20,sec:20,env:0}, no:{eco:0,app:5,sec:-5,env:0} },
+
+  // === पर्यावरण ===
+  { sender:"पर्यावरण कार्यकर्ता", role:"हरित गठबंधन", avatar:"🌿", priority:"urgent",
+    text:"जलवायु लक्ष्य पाने के लिए एक वर्ष में सभी पेट्रोल-डीज़ल गाड़ियाँ बंद करनी होंगी। क्या आप आदेश जारी करेंगे?",
+    yes:{eco:-25,app:-15,sec:0,env:30}, no:{eco:10,app:5,sec:0,env:-20} },
+  { sender:"ऊर्जा मंत्री", role:"ऊर्जा मंत्रालय", avatar:"⚡", priority:"urgent",
+    text:"एक राष्ट्रीय उद्यान के नीचे विशाल तेल भंडार मिला है। अर्थव्यवस्था बढ़ाने के लिए खुदाई करें?",
+    yes:{eco:30,app:-10,sec:5,env:-35}, no:{eco:-15,app:15,sec:0,env:10} },
+  { sender:"कृषि लॉबी", role:"कृषि उद्योग", avatar:"🌾", priority:"normal",
+    text:"किसान अधिक खेती के लिए राष्ट्रीय वन जलाने की अनुमति माँग रहे हैं।",
+    yes:{eco:20,app:-5,sec:0,env:-25}, no:{eco:-15,app:5,sec:0,env:15} },
+  { sender:"जलवायु वैज्ञानिक", role:"विज्ञान सलाहकार", avatar:"🔬", priority:"normal",
+    text:"वैज्ञानिक कार्बन टैक्स की सिफ़ारिश कर रहे हैं जिससे उत्सर्जन 40% घटेगा पर ईंधन 25% महँगा होगा।",
+    yes:{eco:-15,app:-15,sec:0,env:30}, no:{eco:10,app:5,sec:0,env:-15} },
+  { sender:"परमाणु ऊर्जा CEO", role:"ऊर्जा क्षेत्र", avatar:"⚛️", priority:"normal",
+    text:"एक नया परमाणु संयंत्र 50 साल तक स्वच्छ ऊर्जा देगा लेकिन महँगा और विवादास्पद है।",
+    yes:{eco:-20,app:-10,sec:5,env:20}, no:{eco:5,app:5,sec:0,env:-10} },
+  { sender:"शिपिंग उद्योग", role:"वाणिज्य महासंघ", avatar:"🚢", priority:"normal",
+    text:"जहाज़रानी उद्योग नए समुद्री उत्सर्जन नियमों से छूट चाहता है, वरना दिवालिया होने का दावा करता है।",
+    yes:{eco:10,app:0,sec:0,env:-20}, no:{eco:-10,app:5,sec:0,env:15} },
+  { sender:"पर्यावरण मंत्री", role:"पर्यावरण मंत्रालय", avatar:"🌳", priority:"low",
+    text:"देश का 30% क्षेत्र संरक्षित वन घोषित किया जा सकता है, लेकिन खनन और वानिकी पर रोक लगेगी।",
+    yes:{eco:-15,app:10,sec:0,env:25}, no:{eco:10,app:-10,sec:0,env:-10} },
+  { sender:"नदी प्राधिकरण", role:"जल प्रबंधन", avatar:"💧", priority:"urgent",
+    text:"सूखे से मुख्य नदी संकट में है। एक राष्ट्रीय आर्द्रभूमि को स्थायी रूप से नष्ट करके पानी मोड़ सकते हैं।",
+    yes:{eco:10,app:5,sec:0,env:-25}, no:{eco:-15,app:-5,sec:0,env:15} },
+  { sender:"कचरा प्रबंधन निदेशक", role:"लोक निर्माण", avatar:"♻️", priority:"normal",
+    text:"एक विदेशी कंपनी हमारे दूरदराज़ रेगिस्तान में ज़हरीला कचरा डंप करने के लिए मोटी रकम दे रही है।",
+    yes:{eco:25,app:-20,sec:0,env:-30}, no:{eco:-5,app:10,sec:0,env:10} },
+  { sender:"नवीकरणीय ऊर्जा फर्म", role:"ऊर्जा क्षेत्र", avatar:"☀️", priority:"low",
+    text:"हर घर को सोलर पैनल सब्सिडी देने पर ₹2.5 लाख करोड़ खर्च होंगे पर उत्सर्जन 20% घटेगा।",
+    yes:{eco:-20,app:15,sec:0,env:20}, no:{eco:5,app:-10,sec:0,env:-5} },
+
+  // === स्वास्थ्य एवं समाज ===
+  { sender:"स्वास्थ्यकर्मी संघ", role:"स्वास्थ्य श्रमिक संघ", avatar:"🏥", priority:"urgent",
+    text:"अस्पताल कम फंड से जूझ रहे हैं। संघ सभी नागरिकों के लिए मुफ़्त सार्वभौमिक स्वास्थ्य सेवा माँग रहा है।",
+    yes:{eco:-30,app:30,sec:0,env:0}, no:{eco:15,app:-25,sec:-5,env:0} },
+  { sender:"स्वास्थ्य महानिदेशक", role:"स्वास्थ्य मंत्रालय", avatar:"⚕️", priority:"normal",
+    text:"क्या सभी तंबाकू उत्पादों पर प्रतिबंध लगाएं? स्वास्थ्य सुधरेगा पर तंबाकू उद्योग तबाह होगा।",
+    yes:{eco:-10,app:10,sec:0,env:5}, no:{eco:10,app:-5,sec:0,env:0} },
+  { sender:"जन स्वास्थ्य प्रमुख", role:"स्वास्थ्य मंत्रालय", avatar:"💊", priority:"urgent",
+    text:"एक घातक फ्लू फैल रहा है। क्या पूरे देश में अनिवार्य लॉकडाउन लागू करें?",
+    yes:{eco:-25,app:-10,sec:5,env:5}, no:{eco:5,app:0,sec:-5,env:0} },
+  { sender:"नशा नियंत्रण अधिकारी", role:"नशा नीति कार्यालय", avatar:"💉", priority:"normal",
+    text:"क्या सभी मनोरंजक नशीले पदार्थों को अपराध-मुक्त करें और फंड जेलों की बजाय पुनर्वास में लगाएं?",
+    yes:{eco:5,app:10,sec:-15,env:0}, no:{eco:0,app:-5,sec:10,env:0} },
+  { sender:"मानसिक स्वास्थ्य संघ", role:"स्वास्थ्य सेवा", avatar:"🧠", priority:"low",
+    text:"200 नए मानसिक स्वास्थ्य क्लिनिक बनाने पर सालाना ₹6,500 करोड़ खर्च होंगे।",
+    yes:{eco:-15,app:20,sec:0,env:0}, no:{eco:5,app:-15,sec:5,env:0} },
+  { sender:"फार्मा लॉबी", role:"दवा उद्योग", avatar:"💊", priority:"normal",
+    text:"दवा कंपनियों को जीवनरक्षक दवाओं पर पेटेंट और ऊँची कीमत की अनुमति दी जाए?",
+    yes:{eco:15,app:-20,sec:0,env:0}, no:{eco:-10,app:15,sec:0,env:0} },
+  { sender:"दिव्यांग अधिकार संघ", role:"नागरिक समाज", avatar:"♿", priority:"low",
+    text:"सभी सार्वजनिक परिवहन में पूर्ण सुगम्यता सुधार का जनादेश। लागत: 5 वर्षों में ₹1 लाख करोड़।",
+    yes:{eco:-10,app:15,sec:0,env:0}, no:{eco:5,app:-10,sec:0,env:0} },
+  { sender:"ओपिओड टास्क फोर्स", role:"स्वास्थ्य मंत्रालय", avatar:"⚕️", priority:"urgent",
+    text:"नशे की लत का संकट गहरा रहा है। क्या बड़े शहरों में निगरानित नशा-इंजेक्शन केंद्र खोले जाएं?",
+    yes:{eco:0,app:5,sec:-5,env:0}, no:{eco:0,app:-5,sec:5,env:0} },
+
+  // === शिक्षा एवं संस्कृति ===
+  { sender:"शिक्षा मंत्री", role:"शिक्षा मंत्रालय", avatar:"📚", priority:"normal",
+    text:"शिक्षक हड़ताल पर हैं। क्या उन्हें 20% वेतन वृद्धि देने के लिए सैन्य बजट काटें?",
+    yes:{eco:-10,app:20,sec:-20,env:0}, no:{eco:10,app:-20,sec:5,env:0} },
+  { sender:"विश्वविद्यालय संघ", role:"उच्च शिक्षा", avatar:"🎓", priority:"normal",
+    text:"ट्यूशन फीस पूरी तरह समाप्त करें? सालाना ₹1.7 लाख करोड़ खर्च होंगे लेकिन शिक्षा सबके लिए मुफ़्त।",
+    yes:{eco:-20,app:25,sec:0,env:0}, no:{eco:10,app:-20,sec:0,env:0} },
+  { sender:"कला परिषद", role:"संस्कृति मंत्रालय", avatar:"🎭", priority:"low",
+    text:"कला और संस्कृति बजट दोगुना करें? आलोचक कहते हैं यह विलासिता है जो देश खर्च नहीं कर सकता।",
+    yes:{eco:-10,app:10,sec:0,env:0}, no:{eco:5,app:-5,sec:0,env:0} },
+  { sender:"तकनीक मंत्री", role:"डिजिटल मंत्रालय", avatar:"💻", priority:"normal",
+    text:"सभी प्राथमिक विद्यालयों में कोडिंग अनिवार्य करें। अभी शिक्षक प्रशिक्षित नहीं हैं।",
+    yes:{eco:5,app:5,sec:5,env:0}, no:{eco:0,app:-5,sec:0,env:0} },
+  { sender:"धार्मिक नेता संघ", role:"धार्मिक समुदाय", avatar:"⛪", priority:"normal",
+    text:"धार्मिक समूह सरकारी स्कूलों में धार्मिक शिक्षा अनिवार्य करवाना चाहते हैं।",
+    yes:{eco:0,app:-10,sec:5,env:0}, no:{eco:0,app:10,sec:-5,env:0} },
+  { sender:"प्रधानाचार्य संघ", role:"शिक्षा", avatar:"📖", priority:"low",
+    text:"क्या स्कूलों में शारीरिक दंड फिर से वैध किया जाए? परंपरावादी इसके समर्थक हैं।",
+    yes:{eco:0,app:-20,sec:5,env:0}, no:{eco:0,app:10,sec:-5,env:0} },
+  { sender:"शिक्षा मंत्री", role:"शिक्षा मंत्रालय", avatar:"📚", priority:"normal",
+    text:"नए राष्ट्रीय पाठ्यक्रम में अनिवार्य जलवायु परिवर्तन और लैंगिक पहचान शिक्षा शामिल होगी।",
+    yes:{eco:0,app:10,sec:0,env:5}, no:{eco:0,app:-10,sec:5,env:-5} },
+
+  // === आप्रवासन एवं विदेश नीति ===
+  { sender:"विदेश राजदूत", role:"विदेश मामले", avatar:"🌍", priority:"urgent",
+    text:"क्या आप एक विनाशकारी युद्ध क्षेत्र से भाग रहे 1,00,000 शरणार्थियों के लिए सीमाएं खोलेंगे?",
+    yes:{eco:-15,app:10,sec:-10,env:0}, no:{eco:5,app:-15,sec:10,env:0} },
+  { sender:"विदेश मंत्री", role:"विदेश मामले", avatar:"🤝", priority:"normal",
+    text:"एक प्रतिद्वंद्वी देश शांति संधि का प्रस्ताव कर रहा है, लेकिन एक छोटा विवादित क्षेत्र छोड़ना होगा।",
+    yes:{eco:5,app:5,sec:-15,env:0}, no:{eco:-5,app:-5,sec:10,env:0} },
+  { sender:"आप्रवासन मंत्री", role:"आप्रवासन कार्यालय", avatar:"✈️", priority:"normal",
+    text:"क्या कुशल कामगारों को प्राथमिकता देने वाली अंक-आधारित आप्रवासन प्रणाली लागू करें?",
+    yes:{eco:15,app:-10,sec:5,env:0}, no:{eco:-5,app:5,sec:-5,env:0} },
+  { sender:"संयुक्त राष्ट्र दूत", role:"UN मिशन", avatar:"🇺🇳", priority:"normal",
+    text:"संयुक्त राष्ट्र एक अंतरराष्ट्रीय शांति मिशन के लिए 5,000 सैनिक भेजने को कह रहा है।",
+    yes:{eco:-10,app:5,sec:-10,env:0}, no:{eco:5,app:-5,sec:5,env:0} },
+  { sender:"विदेश मंत्री", role:"विदेश मामले", avatar:"🤝", priority:"urgent",
+    text:"एक शक्तिशाली देश आर्थिक प्रतिबंधों की धमकी दे रहा है — एक असंतुष्ट पत्रकार का प्रत्यर्पण करें।",
+    yes:{eco:10,app:-20,sec:10,env:0}, no:{eco:-15,app:15,sec:-10,env:0} },
+  { sender:"व्यापार मंत्री", role:"व्यापार मंत्रालय", avatar:"📦", priority:"normal",
+    text:"क्या स्थानीय उद्योग बचाने के लिए विदेशी आयात पर भारी शुल्क लगाएं?",
+    yes:{eco:-10,app:10,sec:0,env:5}, no:{eco:15,app:-10,sec:0,env:-5} },
+  { sender:"विदेश मंत्री", role:"विदेश मामले", avatar:"🤝", priority:"normal",
+    text:"एक पड़ोसी देश हमारी ज़मीन पर संयुक्त सैन्य अड्डा चाहता है — बदले में सुरक्षा की गारंटी।",
+    yes:{eco:5,app:-10,sec:20,env:-10}, no:{eco:-5,app:5,sec:-15,env:0} },
+  { sender:"प्रवासी मामले मंत्री", role:"समुदाय मंत्रालय", avatar:"🏘️", priority:"low",
+    text:"विदेश में रह रहे सभी नागरिकों के वंशजों को स्वतः नागरिकता दें — करीब 20 लाख लोग।",
+    yes:{eco:-10,app:10,sec:-5,env:0}, no:{eco:5,app:-5,sec:5,env:0} },
+
+  // === न्याय एवं नागरिक अधिकार ===
+  { sender:"मुख्य न्यायाधीश", role:"सर्वोच्च न्यायालय", avatar:"⚖️", priority:"normal",
+    text:"सर्वोच्च न्यायालय आतंकवाद के लिए मृत्युदंड को वैध बनाने पर विचार कर रहा है। क्या आप समर्थन देंगे?",
+    yes:{eco:0,app:5,sec:15,env:0}, no:{eco:0,app:5,sec:-5,env:0} },
+  { sender:"मानवाधिकार आयुक्त", role:"मानवाधिकार कार्यालय", avatar:"✊", priority:"normal",
+    text:"खर्च घटाने के लिए सभी गैर-हिंसक अपराधियों को भीड़भाड़ वाली जेलों से रिहा करें?",
+    yes:{eco:10,app:10,sec:-15,env:0}, no:{eco:-10,app:-5,sec:15,env:0} },
+  { sender:"प्रेस स्वतंत्रता संघ", role:"पत्रकारिता", avatar:"📰", priority:"urgent",
+    text:"एक सरकारी मीडिया विधेयक 'फर्ज़ी खबरें रोकने' के नाम पर समाचार चैनलों पर नियंत्रण देगा।",
+    yes:{eco:0,app:-25,sec:15,env:0}, no:{eco:0,app:15,sec:-10,env:0} },
+  { sender:"महान्यायवादी", role:"न्याय मंत्रालय", avatar:"⚖️", priority:"normal",
+    text:"क्या समलैंगिक विवाह को वैध बनाएं? जनसमर्थन मज़बूत है पर धार्मिक विरोध भी है।",
+    yes:{eco:0,app:15,sec:-5,env:0}, no:{eco:0,app:-15,sec:5,env:0} },
+  { sender:"पारदर्शिता निगरानी", role:"भ्रष्टाचार-विरोध", avatar:"🔍", priority:"normal",
+    text:"एक स्वतंत्र भ्रष्टाचार जांच आयोग सभी सरकारी वित्तीय रिकॉर्ड तक पहुँच चाहता है।",
+    yes:{eco:-5,app:20,sec:0,env:0}, no:{eco:5,app:-20,sec:5,env:0} },
+  { sender:"जेल सुधार बोर्ड", role:"न्याय मंत्रालय", avatar:"🔒", priority:"low",
+    text:"सभी जेलें बंद कर पुनर्वास केंद्र बनाएं। आलोचक इसे भोला और खतरनाक मानते हैं।",
+    yes:{eco:-15,app:10,sec:-20,env:0}, no:{eco:5,app:-5,sec:15,env:0} },
+  { sender:"निर्वाचन आयोग", role:"लोकतंत्र कार्यालय", avatar:"🗳️", priority:"urgent",
+    text:"क्या मतदान की उम्र 16 वर्ष करें? युवा समूह ज़ोरदार समर्थन कर रहे हैं।",
+    yes:{eco:0,app:15,sec:0,env:0}, no:{eco:0,app:-10,sec:5,env:0} },
+  { sender:"महान्यायवादी", role:"न्याय मंत्रालय", avatar:"⚖️", priority:"normal",
+    text:"एक नया विरोध-प्रतिबंध कानून पुलिस को 10+ लोगों की किसी भी सभा को बिना नोटिस तितर-बितर करने देगा।",
+    yes:{eco:0,app:-25,sec:20,env:0}, no:{eco:0,app:15,sec:-15,env:0} },
+
+  // === प्रौद्योगिकी ===
+  { sender:"तकनीक मंत्री", role:"डिजिटल मंत्रालय", avatar:"🤖", priority:"normal",
+    text:"16 वर्ष से कम उम्र के बच्चों के लिए सोशल मीडिया प्रतिबंधित करें? टेक कंपनियाँ मुकदमा करेंगी, पर माता-पिता समर्थन में हैं।",
+    yes:{eco:-5,app:15,sec:5,env:0}, no:{eco:5,app:-10,sec:-5,env:0} },
+  { sender:"AI सुरक्षा बोर्ड", role:"तकनीक विनियमन", avatar:"🤖", priority:"urgent",
+    text:"एक नया AI कानून सभी स्वायत्त प्रणालियों पर मानव निगरानी अनिवार्य करेगा, जिससे तकनीकी विकास 40% धीमा होगा।",
+    yes:{eco:-15,app:5,sec:10,env:0}, no:{eco:20,app:-5,sec:-10,env:0} },
+  { sender:"साइबर सुरक्षा मंत्री", role:"तकनीक सुरक्षा", avatar:"🔐", priority:"urgent",
+    text:"क्या सभी उपकरणों में एन्क्रिप्शन बैकडोर अनिवार्य करें ताकि ख़ुफ़िया एजेंसियाँ खतरों पर नज़र रख सकें?",
+    yes:{eco:-5,app:-15,sec:20,env:0}, no:{eco:5,app:10,sec:-15,env:0} },
+  { sender:"दूरसंचार नियामक", role:"डिजिटल मंत्रालय", avatar:"📡", priority:"normal",
+    text:"एक कंपनी को तेज़ रोलआउट के बदले पूरे राष्ट्रीय ब्रॉडबैंड का स्वामित्व दें?",
+    yes:{eco:15,app:0,sec:-5,env:0}, no:{eco:-5,app:5,sec:5,env:0} },
+  { sender:"अंतरिक्ष एजेंसी प्रमुख", role:"विज्ञान मंत्रालय", avatar:"🚀", priority:"low",
+    text:"राष्ट्रीय अंतरिक्ष कार्यक्रम पर ₹8,500 करोड़ लगाएं — प्रतिष्ठा की परियोजना, तात्कालिक आर्थिक लाभ नहीं।",
+    yes:{eco:-15,app:10,sec:5,env:0}, no:{eco:5,app:-5,sec:0,env:0} },
+  { sender:"बायोमेट्रिक डेटा आयुक्त", role:"डेटा कार्यालय", avatar:"🪪", priority:"normal",
+    text:"राष्ट्रीय बायोमेट्रिक ID कार्ड प्रणाली सेवाएं सरल करेगी पर बड़े पैमाने पर निगरानी डेटाबेस बनेगा।",
+    yes:{eco:5,app:-10,sec:15,env:0}, no:{eco:-5,app:10,sec:-10,env:0} },
+
+  // === आवास एवं शहरी विकास ===
+  { sender:"आवास मंत्री", role:"आवास मंत्रालय", avatar:"🏘️", priority:"urgent",
+    text:"आवास संकट गहरा रहा है। क्या हरित-पट्टी ज़मीन पर 5 लाख नए मकान बनाएं?",
+    yes:{eco:15,app:15,sec:0,env:-20}, no:{eco:-10,app:-15,sec:0,env:10} },
+  { sender:"शहरी नियोजन बोर्ड", role:"शहर विकास", avatar:"🏙️", priority:"normal",
+    text:"सस्ते आवास टावर बनाने के लिए ऐतिहासिक शहरी क्षेत्र ध्वस्त करें।",
+    yes:{eco:10,app:-10,sec:0,env:-10}, no:{eco:-5,app:5,sec:0,env:5} },
+  { sender:"बेघर जन गठबंधन", role:"नागरिक समाज", avatar:"🏠", priority:"normal",
+    text:"सार्वभौमिक 'पहले घर' कार्यक्रम को फंड करें — हर बेघर व्यक्ति को तुरंत स्थायी घर।",
+    yes:{eco:-20,app:20,sec:5,env:0}, no:{eco:5,app:-15,sec:-5,env:0} },
+  { sender:"संपत्ति डेवलपर", role:"निजी क्षेत्र", avatar:"🏗️", priority:"low",
+    text:"विदेशी संपत्ति निवेशकों को असीमित आवासीय संपत्ति खरीदने दें — इससे कीमतें और बढ़ेंगी।",
+    yes:{eco:15,app:-20,sec:0,env:-5}, no:{eco:-5,app:15,sec:0,env:0} },
+
+  // === अर्थव्यवस्था II ===
+  { sender:"बजट कार्यालय", role:"वित्त विभाग", avatar:"📊", priority:"urgent",
+    text:"दिवालियापन से बचने के लिए अगले साल से सेवानिवृत्ति आयु 60 से बढ़ाकर 67 करनी होगी।",
+    yes:{eco:20,app:-25,sec:0,env:0}, no:{eco:-20,app:10,sec:0,env:0} },
+  { sender:"संपत्ति कर आयोग", role:"वित्त विभाग", avatar:"💎", priority:"normal",
+    text:"अरबपतियों पर 2% वार्षिक संपत्ति कर लगाएं जिससे ₹4 लाख करोड़ मिलेंगे पर पूंजी पलायन का खतरा।",
+    yes:{eco:10,app:20,sec:0,env:0}, no:{eco:5,app:-15,sec:0,env:0} },
+  { sender:"लघु उद्योग महासंघ", role:"वाणिज्य", avatar:"🛍️", priority:"normal",
+    text:"क्या विदेशी निवेश आकर्षित करने के लिए कॉर्पोरेट टैक्स 25% से घटाकर 15% करें?",
+    yes:{eco:20,app:-10,sec:0,env:-5}, no:{eco:-10,app:10,sec:0,env:5} },
+  { sender:"लॉटरी आयोग", role:"राजस्व कार्यालय", avatar:"🎰", priority:"low",
+    text:"सभी जुए के रूपों को वैध बनाएं और राजस्व के लिए भारी कर लगाएं।",
+    yes:{eco:15,app:-5,sec:-5,env:0}, no:{eco:-5,app:5,sec:5,env:0} },
+  { sender:"क्रिप्टोकरेंसी नियामक", role:"वित्त मंत्रालय", avatar:"₿", priority:"normal",
+    text:"सभी क्रिप्टोकरेंसी पर प्रतिबंध लगाएं और राज्य-नियंत्रित डिजिटल मुद्रा लागू करें।",
+    yes:{eco:10,app:-15,sec:10,env:5}, no:{eco:5,app:10,sec:-5,env:0} },
+  { sender:"उद्योग मंत्री", role:"उद्योग मंत्रालय", avatar:"🏭", priority:"normal",
+    text:"एक विदेशी कंपनी हमारी सबसे बड़ी इस्पात मिल खरीदना चाहती है। बिक्री न हुई तो मिल बंद हो जाएगी।",
+    yes:{eco:10,app:-5,sec:-10,env:-5}, no:{eco:-15,app:5,sec:5,env:5} },
+
+  // === खाद्य एवं कृषि ===
+  { sender:"खाद्य मानक एजेंसी", role:"स्वास्थ्य मंत्रालय", avatar:"🍎", priority:"normal",
+    text:"स्कूलों और सार्वजनिक भवनों में अति-प्रसंस्कृत भोजन पर प्रतिबंध का प्रस्ताव आपकी मेज़ पर है।",
+    yes:{eco:-5,app:10,sec:0,env:5}, no:{eco:5,app:-5,sec:0,env:-5} },
+  { sender:"मछली उद्योग प्रतिनिधि", role:"मत्स्य उद्योग", avatar:"🎣", priority:"normal",
+    text:"मछुआरे मछली पकड़ने का कोटा दोगुना करना चाहते हैं, वैज्ञानिकों की चेतावनी नज़रअंदाज़ करते हुए।",
+    yes:{eco:10,app:5,sec:0,env:-20}, no:{eco:-5,app:-5,sec:0,env:15} },
+  { sender:"GM फसल वैज्ञानिक", role:"विज्ञान मंत्रालय", avatar:"🧬", priority:"normal",
+    text:"क्या GM फसलें व्यावसायिक रूप से उगाने की अनुमति दें? खाद्य संकट खत्म होगा पर जन-अविश्वास है।",
+    yes:{eco:10,app:-10,sec:0,env:-5}, no:{eco:-5,app:5,sec:0,env:5} },
+  { sender:"जल प्राधिकरण", role:"पर्यावरण मंत्रालय", avatar:"🚰", priority:"urgent",
+    text:"बुनियादी ढांचे के उन्नयन के लिए राष्ट्रीय जल आपूर्ति का निजीकरण करें।",
+    yes:{eco:20,app:-25,sec:0,env:-5}, no:{eco:-10,app:15,sec:0,env:5} },
+
+  // === विविध / जोकर कार्ड ===
+  { sender:"राजघराना", role:"राजशाही कार्यालय", avatar:"👑", priority:"low",
+    text:"राजपरिवार एक भव्य जयंती समारोह के लिए शाही बजट में 50% वृद्धि माँग रहा है।",
+    yes:{eco:-10,app:5,sec:5,env:0}, no:{eco:5,app:-5,sec:-5,env:0} },
+  { sender:"राष्ट्रीय खेल परिषद", role:"खेल मंत्रालय", avatar:"🏟️", priority:"low",
+    text:"अगला ओलंपिक आयोजन करने की बोली लगाएं? ₹2.5 लाख करोड़ खर्च होंगे पर राष्ट्रीय गर्व बढ़ेगा।",
+    yes:{eco:-25,app:20,sec:5,env:-10}, no:{eco:5,app:-10,sec:0,env:5} },
+  { sender:"धार्मिक परिषद", role:"धर्म मंत्रालय", avatar:"🕌", priority:"normal",
+    text:"नैतिक और स्वास्थ्य कारणों से शराब की बिक्री पूरी तरह बंद करें। शराब उद्योग बर्बाद होगा।",
+    yes:{eco:-15,app:-10,sec:0,env:0}, no:{eco:10,app:10,sec:0,env:0} },
+  { sender:"पशु अधिकार समूह", role:"नागरिक समाज", avatar:"🐾", priority:"low",
+    text:"दो वर्षों में देश में सभी फ़ैक्टरी फार्मिंग पर पूर्ण प्रतिबंध लगाएं।",
+    yes:{eco:-20,app:10,sec:0,env:15}, no:{eco:10,app:-5,sec:0,env:-10} },
+  { sender:"संग्रहालय निदेशक", role:"सांस्कृतिक विरासत", avatar:"🏛️", priority:"low",
+    text:"अमूल्य राष्ट्रीय कलाकृतियाँ उनके मूल देशों को वापस करें। इससे कूटनीति मजबूत होगी।",
+    yes:{eco:-5,app:10,sec:5,env:0}, no:{eco:5,app:-5,sec:-5,env:0} },
+  { sender:"ज्योतिष सलाहकार", role:"असामान्य अनुरोध", avatar:"🔮", priority:"low",
+    text:"एक सलाहकार ज़ोर दे रहा है कि राष्ट्रीय बजट पेशी को अनुकूल ग्रह संयोग के अनुसार पुनर्निर्धारित किया जाए।",
+    yes:{eco:0,app:5,sec:0,env:0}, no:{eco:0,app:-5,sec:0,env:0} },
+  { sender:"राष्ट्रीय लॉटरी", role:"राजस्व कार्यालय", avatar:"🎫", priority:"low",
+    text:"संसद भवन को होटल में बदलें और आय से नया संसद भवन बनाएं।",
+    yes:{eco:20,app:-10,sec:-5,env:0}, no:{eco:-5,app:5,sec:5,env:0} },
+  { sender:"समारोह मंत्री", role:"प्रोटोकॉल कार्यालय", avatar:"🎪", priority:"low",
+    text:"उत्पादकता बढ़ाने के लिए सभी राष्ट्रीय सार्वजनिक छुट्टियाँ रद्द करें। मज़दूरों को आर्थिक मुआवज़ा मिलेगा।",
+    yes:{eco:10,app:-20,sec:0,env:0}, no:{eco:-5,app:10,sec:0,env:0} },
+  { sender:"एलियन संपर्क ब्यूरो", role:"असाधारण मामले", avatar:"👽", priority:"urgent",
+    text:"गोपनीय: हमें एक अलौकिक संकेत मिला है। क्या आप इसे जनता को बताएंगे?",
+    yes:{eco:-5,app:20,sec:-10,env:0}, no:{eco:0,app:-10,sec:15,env:0} },
+  { sender:"टाइम कैप्सूल आयोग", role:"विरासत कार्यालय", avatar:"📦", priority:"low",
+    text:"संसद के लॉन में भावी पीढ़ियों के लिए एक राष्ट्रीय टाइम कैप्सूल दफ़न करें।",
+    yes:{eco:0,app:5,sec:0,env:0}, no:{eco:0,app:-5,sec:0,env:0} },
+  { sender:"फैशन परिषद", role:"संस्कृति मंत्रालय", avatar:"👔", priority:"low",
+    text:"सभी सरकारी कर्मचारियों के लिए राष्ट्रीय ड्रेस कोड अनिवार्य करें — यह 'एकता प्रदर्शित' करेगा।",
+    yes:{eco:0,app:-10,sec:5,env:0}, no:{eco:0,app:5,sec:-5,env:0} },
+  { sender:"व्हिसलब्लोअर", role:"अज्ञात", avatar:"📣", priority:"urgent",
+    text:"एक व्हिसलब्लोअर ने वित्त मंत्रालय में व्यापक भ्रष्टाचार के सबूत लीक किए हैं। क्या आप कार्रवाई करेंगे?",
+    yes:{eco:-10,app:20,sec:-5,env:0}, no:{eco:5,app:-20,sec:10,env:0} },
+  { sender:"सांस्कृतिक मामले मंत्री", role:"संस्कृति मंत्रालय", avatar:"🎨", priority:"low",
+    text:"₹4,200 करोड़ की 'राष्ट्रीय पहचान प्रतिमा' बनाएं जिसे विपक्ष फ़िज़ूलखर्ची बता रहा है।",
+    yes:{eco:-10,app:5,sec:0,env:-5}, no:{eco:5,app:-5,sec:0,env:5} },
+  { sender:"राष्ट्रीय चिड़ियाघर निदेशक", role:"संरक्षण", avatar:"🦁", priority:"low",
+    text:"हिरण आबादी नियंत्रित करने के लिए राष्ट्रीय वनों में भेड़िए पुनः लाएं। किसान क्रोधित हैं।",
+    yes:{eco:-5,app:0,sec:0,env:15}, no:{eco:5,app:5,sec:0,env:-10} },
+  { sender:"खेल मंत्री", role:"खेल मंत्रालय", avatar:"⚽", priority:"normal",
+    text:"राष्ट्रीय फुटबॉल टीम का कोच प्रधानमंत्री से ज़्यादा वेतन माँग रहा है। मंज़ूर करें?",
+    yes:{eco:-5,app:10,sec:0,env:0}, no:{eco:5,app:-5,sec:0,env:0} },
+  { sender:"मुख्य वैज्ञानिक", role:"विज्ञान सलाहकार", avatar:"🔭", priority:"normal",
+    text:"चिकित्सा शोध के लिए हर नागरिक का DNA अनुक्रमण करने पर ₹4.2 लाख करोड़ खर्च होंगे।",
+    yes:{eco:-20,app:-10,sec:5,env:0}, no:{eco:5,app:5,sec:-5,env:0} },
+  { sender:"आप्रवासन मंत्री", role:"आप्रवासन कार्यालय", avatar:"✈️", priority:"normal",
+    text:"एक पड़ोसी देश की सरकार गिर गई है। 5 लाख लोग हमारी सीमा की तरफ़ आ रहे हैं।",
+    yes:{eco:-20,app:-5,sec:-15,env:0}, no:{eco:5,app:-15,sec:10,env:0} },
+  { sender:"रोबोट अधिकार संगठन", role:"नागरिक समाज", avatar:"🤖", priority:"low",
+    text:"एक समूह माँग कर रहा है कि उन्नत AI सिस्टम को कानूनी व्यक्तित्व और मतदान का अधिकार दिया जाए।",
+    yes:{eco:0,app:5,sec:-10,env:0}, no:{eco:5,app:-5,sec:5,env:0} },
+  { sender:"विरासत प्राधिकरण", role:"संस्कृति मंत्रालय", avatar:"🏰", priority:"low",
+    text:"क्षेत्रीय कर्ज़ चुकाने के लिए एक ऐतिहासिक किला किसी विदेशी अरबपति को बेचें।",
+    yes:{eco:15,app:-10,sec:0,env:0}, no:{eco:-5,app:5,sec:0,env:0} },
+  { sender:"युवा सलाहकार बोर्ड", role:"युवा मामले", avatar:"🧑", priority:"low",
+    text:"सभी 18 वर्षीय नागरिकों के लिए दो साल की अनिवार्य राष्ट्रीय सेवा लागू करें।",
+    yes:{eco:-5,app:-10,sec:20,env:0}, no:{eco:5,app:5,sec:-10,env:0} },
+
+  // === नई अर्थव्यवस्था ===
+  { sender:"वित्त मंत्री", role:"वित्त मंत्रालय", avatar:"💼", priority:"urgent",
+    text:"विदेशी निवेशक देश छोड़ रहे हैं। क्या उन्हें रोकने के लिए टैक्स में 50% छूट दी जाए?",
+    yes:{eco:20,app:-10,sec:0,env:0}, no:{eco:-15,app:5,sec:0,env:5} },
+  { sender:"डिजिटल अर्थव्यवस्था मंत्री", role:"डिजिटल मंत्रालय", avatar:"📱", priority:"normal",
+    text:"क्रिप्टोकरेंसी को कानूनी मान्यता देने से अरबों का निवेश आएगा, पर वित्तीय नियंत्रण कमज़ोर होगा।",
+    yes:{eco:20,app:10,sec:-10,env:0}, no:{eco:-5,app:-5,sec:10,env:0} },
+  { sender:"उद्योग मंत्री", role:"उद्योग मंत्रालय", avatar:"🏭", priority:"normal",
+    text:"देश में विनिर्माण बढ़ाने के लिए 10 साल तक बड़े कारखानों को पर्यावरण नियमों से छूट दें?",
+    yes:{eco:25,app:5,sec:0,env:-25}, no:{eco:-10,app:-5,sec:0,env:15} },
+  { sender:"खाद्य मंत्री", role:"खाद्य मंत्रालय", avatar:"🍚", priority:"urgent",
+    text:"अनाज की कमी है। क्या सरकार को राशन नियंत्रण लागू करना चाहिए और निजी भंडारण पर रोक लगानी चाहिए?",
+    yes:{eco:-10,app:20,sec:5,env:0}, no:{eco:10,app:-15,sec:-5,env:0} },
+  { sender:"शेयर बाज़ार नियामक", role:"वित्त नियामक", avatar:"📈", priority:"normal",
+    text:"शेयर बाज़ार में हेरफेर पकड़ा गया। क्या बड़े व्यापारिक परिवार पर कार्रवाई की जाए भले ही अर्थव्यवस्था हिले?",
+    yes:{eco:-15,app:20,sec:0,env:0}, no:{eco:10,app:-15,sec:0,env:0} },
+  { sender:"पर्यटन मंत्री", role:"पर्यटन मंत्रालय", avatar:"✈️", priority:"low",
+    text:"विदेशी पर्यटकों के लिए वीज़ा-मुक्त प्रवेश की नीति लागू करें? पर्यटन बढ़ेगा पर सुरक्षा जोखिम भी।",
+    yes:{eco:15,app:10,sec:-10,env:0}, no:{eco:-5,app:-5,sec:10,env:0} },
+  { sender:"आवास मंत्री", role:"आवास मंत्रालय", avatar:"🏘️", priority:"normal",
+    text:"गरीबों के लिए 10 लाख मकान बनाने पर ₹3 लाख करोड़ खर्च होंगे। क्या अनुमति दें?",
+    yes:{eco:-20,app:25,sec:0,env:-10}, no:{eco:5,app:-20,sec:0,env:5} },
+  { sender:"बंदरगाह प्राधिकरण", role:"नौवहन मंत्रालय", avatar:"⚓", priority:"normal",
+    text:"एक विदेशी कंपनी हमारे सबसे बड़े बंदरगाह को 50 साल की लीज़ पर चाहती है। भारी निवेश का वादा है।",
+    yes:{eco:25,app:-5,sec:-15,env:0}, no:{eco:-10,app:5,sec:10,env:0} },
+  { sender:"बीमा नियामक", role:"वित्त मंत्रालय", avatar:"📋", priority:"low",
+    text:"सभी नागरिकों के लिए अनिवार्य जीवन बीमा लागू करें? खर्च बढ़ेगा पर सुरक्षा जाल मज़बूत होगा।",
+    yes:{eco:-10,app:15,sec:0,env:0}, no:{eco:5,app:-10,sec:0,env:0} },
+  { sender:"निर्यात संघ", role:"व्यापार मंत्रालय", avatar:"🚢", priority:"normal",
+    text:"विदेशी मुद्रा बढ़ाने के लिए राष्ट्रीय संपत्तियाँ विदेश में गिरवी रखें? आलोचक इसे देशद्रोह बता रहे हैं।",
+    yes:{eco:20,app:-20,sec:-5,env:0}, no:{eco:-10,app:10,sec:5,env:0} },
+  { sender:"ग्रामीण विकास मंत्री", role:"ग्रामीण मंत्रालय", avatar:"🌾", priority:"normal",
+    text:"गाँवों में 5G इंटरनेट पहुँचाने की योजना पर ₹1.5 लाख करोड़ खर्च होंगे।",
+    yes:{eco:-15,app:20,sec:0,env:-5}, no:{eco:5,app:-15,sec:0,env:5} },
+  { sender:"नागरिक उड्डयन मंत्री", role:"उड्डयन मंत्रालय", avatar:"✈️", priority:"low",
+    text:"राष्ट्रीय एयरलाइन घाटे में है। क्या इसे बेच दें या सरकारी पैसे से बचाएं?",
+    yes:{eco:15,app:-10,sec:0,env:5}, no:{eco:-20,app:10,sec:0,env:-5} },
+  { sender:"रेलवे मंत्री", role:"रेलवे मंत्रालय", avatar:"🚂", priority:"normal",
+    text:"रेलवे किराए 40% बढ़ाने से घाटा खत्म होगा, पर मध्यम वर्ग नाराज़ होगा।",
+    yes:{eco:20,app:-20,sec:0,env:0}, no:{eco:-10,app:15,sec:0,env:0} },
+  { sender:"जल संसाधन मंत्री", role:"जल मंत्रालय", avatar:"💧", priority:"urgent",
+    text:"भूजल स्तर खतरनाक रूप से घट रहा है। क्या निजी नलकूपों पर पूर्ण प्रतिबंध लगाएं?",
+    yes:{eco:-10,app:-15,sec:0,env:20}, no:{eco:5,app:10,sec:0,env:-15} },
+  { sender:"डाक विभाग", role:"संचार मंत्रालय", avatar:"📮", priority:"low",
+    text:"डाक सेवा लगातार घाटे में है। क्या इसे निजी कंपनी को सौंप दें?",
+    yes:{eco:15,app:-10,sec:0,env:0}, no:{eco:-5,app:10,sec:0,env:0} },
+
+  // === नई सुरक्षा ===
+  { sender:"सेनाध्यक्ष", role:"सशस्त्र बल", avatar:"🎖️", priority:"urgent",
+    text:"पड़ोसी देश ने हमारे सैनिकों पर गोलीबारी की है। क्या सीमित सैन्य जवाब दें?",
+    yes:{eco:-15,app:10,sec:15,env:-5}, no:{eco:0,app:-10,sec:-10,env:0} },
+  { sender:"आतंकवाद निरोधी दस्ता", role:"राष्ट्रीय सुरक्षा", avatar:"🚔", priority:"urgent",
+    text:"एक संदिग्ध आतंकी पकड़ा गया है। क्या उसे बिना मुकदमे के अनिश्चितकाल तक हिरासत में रखा जाए?",
+    yes:{eco:0,app:-15,sec:20,env:0}, no:{eco:0,app:10,sec:-10,env:0} },
+  { sender:"रक्षा मंत्री", role:"रक्षा मंत्रालय", avatar:"🛡️", priority:"normal",
+    text:"एक मित्र देश हमें परमाणु तकनीक साझा करने का प्रस्ताव दे रहा है। क्या स्वीकार करें?",
+    yes:{eco:-10,app:5,sec:25,env:-10}, no:{eco:5,app:-5,sec:-10,env:5} },
+  { sender:"पुलिस महानिदेशक", role:"राष्ट्रीय पुलिस", avatar:"👮", priority:"normal",
+    text:"पुलिस बल में 30% पद खाली हैं। क्या भर्ती के मानक कम करके तुरंत भर्ती करें?",
+    yes:{eco:-10,app:5,sec:15,env:0}, no:{eco:5,app:-5,sec:-15,env:0} },
+  { sender:"जेल महानिरीक्षक", role:"गृह मंत्रालय", avatar:"⛓️", priority:"low",
+    text:"जेलें 200% भरी हुई हैं। क्या छोटे अपराधियों को माफी देकर जगह खाली करें?",
+    yes:{eco:5,app:10,sec:-15,env:0}, no:{eco:-5,app:-5,sec:10,env:0} },
+  { sender:"ख़ुफ़िया निदेशक", role:"राज्य ख़ुफ़िया", avatar:"🕵️", priority:"urgent",
+    text:"एक विदेशी जासूस नेटवर्क पकड़ा गया है। क्या इसे सार्वजनिक करें या चुपचाप निपटाएं?",
+    yes:{eco:0,app:15,sec:10,env:0}, no:{eco:0,app:-10,sec:5,env:0} },
+  { sender:"तटरक्षक बल", role:"समुद्री सुरक्षा", avatar:"🚢", priority:"normal",
+    text:"समुद्री लुटेरों ने व्यापारिक जहाज़ों पर हमले बढ़ाए हैं। क्या नौसेना गश्त पर ₹8,000 करोड़ खर्च करें?",
+    yes:{eco:-10,app:5,sec:20,env:-5}, no:{eco:5,app:-5,sec:-15,env:5} },
+  { sender:"अर्धसैनिक बल प्रमुख", role:"गृह मंत्रालय", avatar:"🪖", priority:"normal",
+    text:"नक्सल प्रभावित इलाकों में विकास योजनाएं चलाएं या सैन्य कार्रवाई तेज़ करें?",
+    yes:{eco:-15,app:15,sec:10,env:0}, no:{eco:5,app:-10,sec:5,env:0} },
+  { sender:"साइबर सेल प्रमुख", role:"डिजिटल सुरक्षा", avatar:"🔐", priority:"urgent",
+    text:"सरकारी डेटाबेस हैक हो गया है। 10 करोड़ नागरिकों का डेटा खतरे में है। क्या जनता को बताएं?",
+    yes:{eco:-5,app:-10,sec:0,env:0}, no:{eco:0,app:-20,sec:5,env:0} },
+  { sender:"वायुसेना प्रमुख", role:"वायु सेना", avatar:"✈️", priority:"normal",
+    text:"पुराने लड़ाकू विमान बदलने हैं। क्या देशी या विदेशी विमान खरीदें? देशी सस्ता पर कमज़ोर है।",
+    yes:{eco:-5,app:15,sec:5,env:0}, no:{eco:-20,app:-5,sec:20,env:0} },
+  { sender:"गृह मंत्री", role:"गृह मंत्रालय", avatar:"🏠", priority:"urgent",
+    text:"साम्प्रदायिक तनाव बढ़ रहा है। क्या इंटरनेट बंद करके दंगे रोकें?",
+    yes:{eco:-10,app:-10,sec:20,env:0}, no:{eco:5,app:5,sec:-15,env:0} },
+  { sender:"सीमा सुरक्षा बल", role:"सीमा एजेंसी", avatar:"🚧", priority:"normal",
+    text:"सीमा पर स्मार्ट फेंसिंग लगाने पर ₹25,000 करोड़ खर्च होंगे पर घुसपैठ 80% कम होगी।",
+    yes:{eco:-15,app:5,sec:25,env:-10}, no:{eco:5,app:-5,sec:-10,env:5} },
+  { sender:"नार्कोटिक्स ब्यूरो", role:"नशा नियंत्रण", avatar:"💊", priority:"urgent",
+    text:"एक बड़े ड्रग लॉर्ड को पकड़ा गया है जो एक राजनीतिक परिवार से जुड़ा है। क्या सार्वजनिक मुकदमा चलाएं?",
+    yes:{eco:0,app:20,sec:10,env:0}, no:{eco:10,app:-20,sec:-5,env:0} },
+  { sender:"फोरेंसिक विभाग", role:"न्याय मंत्रालय", avatar:"🔬", priority:"low",
+    text:"AI आधारित अपराध पूर्वानुमान प्रणाली से अपराध 40% कम होगा पर नागरिक स्वतंत्रता खतरे में पड़ेगी।",
+    yes:{eco:-10,app:-10,sec:25,env:0}, no:{eco:5,app:10,sec:-10,env:0} },
+  { sender:"अग्निशमन विभाग", role:"आपदा प्रबंधन", avatar:"🚒", priority:"normal",
+    text:"पुराने अग्निशमन उपकरण बदलने पर ₹5,000 करोड़ खर्च होंगे। क्या अभी करें या बजट का इंतज़ार करें?",
+    yes:{eco:-10,app:10,sec:15,env:0}, no:{eco:5,app:-5,sec:-5,env:0} },
+
+  // === नया पर्यावरण ===
+  { sender:"ग्लेशियर अनुसंधान केंद्र", role:"पर्यावरण विज्ञान", avatar:"🏔️", priority:"urgent",
+    text:"हिमालयी ग्लेशियर तेज़ी से पिघल रहे हैं। क्या सभी पहाड़ी उद्योग बंद करें?",
+    yes:{eco:-20,app:-5,sec:0,env:30}, no:{eco:10,app:5,sec:0,env:-20} },
+  { sender:"प्रदूषण नियंत्रण बोर्ड", role:"पर्यावरण मंत्रालय", avatar:"🌫️", priority:"urgent",
+    text:"राजधानी में वायु प्रदूषण खतरनाक स्तर पर है। क्या सभी डीज़ल वाहनों पर तत्काल प्रतिबंध लगाएं?",
+    yes:{eco:-15,app:-10,sec:0,env:25}, no:{eco:5,app:5,sec:0,env:-15} },
+  { sender:"वन विभाग", role:"पर्यावरण मंत्रालय", avatar:"🌳", priority:"normal",
+    text:"एक खनन कंपनी ₹2 लाख करोड़ राजस्व दे सकती है पर एक प्राचीन जनजातीय वन नष्ट होगा।",
+    yes:{eco:25,app:-15,sec:0,env:-30}, no:{eco:-10,app:15,sec:0,env:20} },
+  { sender:"महासागर विज्ञान संस्थान", role:"पर्यावरण अनुसंधान", avatar:"🌊", priority:"normal",
+    text:"समुद्री प्लास्टिक सफाई अभियान पर सालाना ₹8,000 करोड़ खर्च होंगे। क्या शुरू करें?",
+    yes:{eco:-10,app:15,sec:0,env:20}, no:{eco:5,app:-10,sec:0,env:-10} },
+  { sender:"कृषि अनुसंधान केंद्र", role:"कृषि विज्ञान", avatar:"🧬", priority:"normal",
+    text:"GM फसलों से उत्पादन 60% बढ़ेगा पर पारंपरिक खेती और जैव विविधता खतरे में पड़ेगी।",
+    yes:{eco:20,app:-5,sec:0,env:-15}, no:{eco:-10,app:5,sec:0,env:10} },
+  { sender:"जलवायु दूत", role:"विदेश मंत्रालय", avatar:"🌍", priority:"normal",
+    text:"अंतरराष्ट्रीय जलवायु समझौते पर हस्ताक्षर करें? उद्योग धीमा होगा पर वैश्विक सहयोग मिलेगा।",
+    yes:{eco:-15,app:10,sec:5,env:25}, no:{eco:10,app:-10,sec:-5,env:-15} },
+  { sender:"बाढ़ नियंत्रण आयोग", role:"जल प्रबंधन", avatar:"🌧️", priority:"urgent",
+    text:"बाढ़ नियंत्रण के लिए एक बड़े बाँध का निर्माण करें? 50,000 लोगों का विस्थापन होगा।",
+    yes:{eco:10,app:-20,sec:5,env:-15}, no:{eco:-5,app:10,sec:-5,env:10} },
+  { sender:"विद्युत उत्पादन निगम", role:"ऊर्जा मंत्रालय", avatar:"⚡", priority:"normal",
+    text:"कोयला बिजलीघर बंद करें और सौर ऊर्जा पर जाएं? 2 साल बिजली कटौती सहनी होगी।",
+    yes:{eco:-15,app:-20,sec:0,env:30}, no:{eco:10,app:10,sec:0,env:-20} },
+  { sender:"वायु गुणवत्ता प्राधिकरण", role:"पर्यावरण विभाग", avatar:"🌬️", priority:"normal",
+    text:"पटाखों पर स्थायी प्रतिबंध लगाएं? त्योहारों पर प्रदूषण 10 गुना बढ़ता है।",
+    yes:{eco:-5,app:-15,sec:0,env:15}, no:{eco:5,app:10,sec:0,env:-10} },
+  { sender:"भूकंप विशेषज्ञ", role:"आपदा प्रबंधन", avatar:"🏗️", priority:"urgent",
+    text:"भूकंप-जोन में 2 लाख पुरानी इमारतें खतरनाक हैं। क्या अनिवार्य तोड़फोड़ का आदेश दें?",
+    yes:{eco:-25,app:-10,sec:5,env:5}, no:{eco:5,app:5,sec:-5,env:-5} },
+  { sender:"कचरा प्रबंधन आयोग", role:"नगरपालिका विभाग", avatar:"♻️", priority:"normal",
+    text:"शहरों में ई-कचरा बढ़ रहा है। क्या इलेक्ट्रॉनिक्स कंपनियों पर अनिवार्य रीसाइकलिंग नीति लागू करें?",
+    yes:{eco:-5,app:10,sec:0,env:20}, no:{eco:10,app:-5,sec:0,env:-10} },
+  { sender:"सौर ऊर्जा निगम", role:"नवीकरणीय ऊर्जा", avatar:"☀️", priority:"normal",
+    text:"रेगिस्तान में विशाल सोलर पार्क बनाएं? स्थानीय पारिस्थितिकी प्रभावित होगी।",
+    yes:{eco:-10,app:10,sec:0,env:15}, no:{eco:5,app:-5,sec:0,env:-5} },
+  { sender:"पशुपालन मंत्री", role:"कृषि मंत्रालय", avatar:"🐄", priority:"low",
+    text:"पशुधन से मीथेन उत्सर्जन कम करने के लिए मांस उत्पादन पर 30% कर लगाएं।",
+    yes:{eco:-5,app:-15,sec:0,env:20}, no:{eco:5,app:10,sec:0,env:-10} },
+  { sender:"समुद्री अनुसंधान संस्थान", role:"पर्यावरण विज्ञान", avatar:"🐠", priority:"low",
+    text:"मूंगे की चट्टानें नष्ट हो रही हैं। क्या तटीय मछली पकड़ने पर 5 साल का प्रतिबंध लगाएं?",
+    yes:{eco:-15,app:-10,sec:0,env:25}, no:{eco:10,app:5,sec:0,env:-15} },
+  { sender:"पर्वतीय विकास प्राधिकरण", role:"विकास मंत्रालय", avatar:"⛰️", priority:"low",
+    text:"पहाड़ी इलाकों में पर्यटन बढ़ाने के लिए रोपवे और होटल बनाएं? पर्यावरण पर असर पड़ेगा।",
+    yes:{eco:15,app:10,sec:0,env:-15}, no:{eco:-5,app:-5,sec:0,env:10} },
+
+  // === नई स्वास्थ्य एवं शिक्षा ===
+  { sender:"शिक्षा मंत्री", role:"शिक्षा मंत्रालय", avatar:"📚", priority:"normal",
+    text:"सरकारी स्कूलों में AI शिक्षक लगाने से लागत 60% कम होगी पर 5 लाख शिक्षकों की नौकरी जाएगी।",
+    yes:{eco:20,app:-20,sec:0,env:0}, no:{eco:-5,app:15,sec:0,env:0} },
+  { sender:"विश्वविद्यालय अनुदान आयोग", role:"उच्च शिक्षा", avatar:"🎓", priority:"normal",
+    text:"विदेशी विश्वविद्यालयों को देश में परिसर खोलने की अनुमति दें? राष्ट्रीय संस्थान कमज़ोर होंगे।",
+    yes:{eco:10,app:15,sec:-5,env:0}, no:{eco:-5,app:-10,sec:5,env:0} },
+  { sender:"स्वास्थ्य मंत्री", role:"स्वास्थ्य मंत्रालय", avatar:"🏥", priority:"urgent",
+    text:"नई महामारी की चेतावनी है। क्या 10 करोड़ लोगों को तुरंत अनिवार्य टीकाकरण करें?",
+    yes:{eco:-20,app:-10,sec:5,env:0}, no:{eco:0,app:5,sec:-10,env:0} },
+  { sender:"मेडिकल काउंसिल", role:"स्वास्थ्य नियामक", avatar:"⚕️", priority:"normal",
+    text:"डॉक्टरों की भारी कमी है। क्या MBBS की अवधि 5 से घटाकर 3 साल करें?",
+    yes:{eco:5,app:10,sec:0,env:0}, no:{eco:-5,app:-5,sec:5,env:0} },
+  { sender:"पोषण विभाग", role:"स्वास्थ्य मंत्रालय", avatar:"🥗", priority:"normal",
+    text:"जंक फूड पर 40% टैक्स लगाएं? खाद्य उद्योग विरोध करेगा पर बच्चों का स्वास्थ्य सुधरेगा।",
+    yes:{eco:-5,app:-5,sec:0,env:5}, no:{eco:5,app:5,sec:0,env:-5} },
+  { sender:"दवा नियंत्रक", role:"फार्मा नियामक", avatar:"💉", priority:"urgent",
+    text:"एक विदेशी दवा कंपनी बिना पूरी जाँच के नई दवा बेचना चाहती है। क्या जल्दी मंज़ूरी दें?",
+    yes:{eco:15,app:5,sec:0,env:0}, no:{eco:-5,app:10,sec:5,env:0} },
+  { sender:"मानसिक स्वास्थ्य आयोग", role:"स्वास्थ्य सेवा", avatar:"🧠", priority:"normal",
+    text:"मोबाइल फोन के लिए न्यूनतम आयु 16 साल करें? बच्चों का मानसिक स्वास्थ्य सुधरेगा पर टेक उद्योग नाराज़।",
+    yes:{eco:-10,app:-5,sec:0,env:5}, no:{eco:5,app:5,sec:0,env:-5} },
+  { sender:"बाल अधिकार आयोग", role:"महिला एवं बाल विकास", avatar:"👶", priority:"normal",
+    text:"बाल श्रम पूरी तरह बंद करने के लिए सख्त कानून लागू करें? लाखों गरीब परिवारों की आय प्रभावित होगी।",
+    yes:{eco:-10,app:10,sec:5,env:0}, no:{eco:5,app:-10,sec:-5,env:0} },
+  { sender:"नशामुक्ति केंद्र", role:"सामाजिक न्याय", avatar:"🤝", priority:"normal",
+    text:"नशे की लत से पीड़ित लोगों के लिए 500 पुनर्वास केंद्र खोलें? ₹3,000 करोड़ खर्च होंगे।",
+    yes:{eco:-10,app:15,sec:10,env:0}, no:{eco:5,app:-10,sec:-5,env:0} },
+  { sender:"दिव्यांग कल्याण बोर्ड", role:"सामाजिक न्याय", avatar:"♿", priority:"low",
+    text:"सभी सरकारी इमारतों को दिव्यांग-सुलभ बनाने पर ₹12,000 करोड़ खर्च होंगे।",
+    yes:{eco:-10,app:15,sec:0,env:0}, no:{eco:5,app:-10,sec:0,env:0} },
+  { sender:"खेल मंत्रालय", role:"युवा मामले", avatar:"🏅", priority:"low",
+    text:"ग्रामीण प्रतिभाओं के लिए 1,000 खेल अकादमियाँ खोलें? ₹8,000 करोड़ का बजट चाहिए।",
+    yes:{eco:-10,app:20,sec:0,env:0}, no:{eco:5,app:-10,sec:0,env:0} },
+  { sender:"वृद्धाश्रम प्राधिकरण", role:"सामाजिक कल्याण", avatar:"👴", priority:"low",
+    text:"60 वर्ष से अधिक सभी नागरिकों को मासिक ₹5,000 पेंशन दें? ₹2 लाख करोड़ सालाना खर्च होगा।",
+    yes:{eco:-25,app:30,sec:0,env:0}, no:{eco:10,app:-20,sec:0,env:0} },
+  { sender:"शिशु देखभाल केंद्र", role:"महिला एवं बाल विकास", avatar:"🍼", priority:"normal",
+    text:"कामकाजी महिलाओं के लिए सभी कार्यालयों में क्रेच अनिवार्य करें। छोटे व्यवसाय परेशान होंगे।",
+    yes:{eco:-5,app:15,sec:0,env:0}, no:{eco:5,app:-10,sec:0,env:0} },
+  { sender:"कैंसर अनुसंधान केंद्र", role:"चिकित्सा अनुसंधान", avatar:"🔬", priority:"normal",
+    text:"कैंसर दवाओं की कीमत सरकार तय करे? दवा कंपनियाँ देश छोड़ने की धमकी दे रही हैं।",
+    yes:{eco:-15,app:20,sec:0,env:0}, no:{eco:10,app:-15,sec:0,env:0} },
+  { sender:"पोलियो उन्मूलन समिति", role:"स्वास्थ्य मंत्रालय", avatar:"💊", priority:"low",
+    text:"एक नई बीमारी के खिलाफ अनुसंधान पर ₹10,000 करोड़ खर्च करें, भले ही अभी कोई मरीज़ नहीं है।",
+    yes:{eco:-10,app:5,sec:5,env:0}, no:{eco:5,app:-5,sec:-5,env:0} },
+
+  // === राजनीति एवं समाज ===
+  { sender:"विपक्ष नेता", role:"संसद", avatar:"🗣️", priority:"urgent",
+    text:"विपक्ष संसद ठप करने पर आमादा है। क्या उनकी 5 प्रमुख माँगें मान लें?",
+    yes:{eco:-5,app:15,sec:0,env:5}, no:{eco:5,app:-15,sec:5,env:0} },
+  { sender:"चुनाव आयोग", role:"संवैधानिक संस्था", avatar:"🗳️", priority:"urgent",
+    text:"चुनावी बॉन्ड से हमारी पार्टी को फायदा होता है। क्या इसे खत्म कर पारदर्शी बनाएं?",
+    yes:{eco:0,app:20,sec:0,env:0}, no:{eco:10,app:-20,sec:0,env:0} },
+  { sender:"प्रेस काउंसिल", role:"सूचना मंत्रालय", avatar:"📰", priority:"normal",
+    text:"फर्ज़ी खबरें फैलाने वाले मीडिया चैनलों पर कड़ा कानून बनाएं? पत्रकार इसे सेंसरशिप बता रहे हैं।",
+    yes:{eco:0,app:-10,sec:10,env:0}, no:{eco:0,app:10,sec:-5,env:0} },
+  { sender:"महिला आयोग", role:"राष्ट्रीय महिला आयोग", avatar:"👩", priority:"normal",
+    text:"संसद और सरकारी नौकरियों में महिलाओं के लिए 50% आरक्षण लागू करें।",
+    yes:{eco:-5,app:15,sec:0,env:0}, no:{eco:5,app:-15,sec:0,env:0} },
+  { sender:"अल्पसंख्यक आयोग", role:"अल्पसंख्यक मंत्रालय", avatar:"🕌", priority:"normal",
+    text:"अल्पसंख्यकों के लिए विशेष छात्रवृत्ति और आरक्षण बढ़ाएं? बहुसंख्यक समुदाय नाराज़ होगा।",
+    yes:{eco:-5,app:-5,sec:-5,env:0}, no:{eco:5,app:0,sec:5,env:0} },
+  { sender:"किसान नेता", role:"किसान संगठन", avatar:"🌾", priority:"urgent",
+    text:"किसान देशव्यापी हड़ताल पर जाने की धमकी दे रहे हैं। क्या उनकी सभी माँगें मानें?",
+    yes:{eco:-20,app:25,sec:0,env:0}, no:{eco:10,app:-20,sec:5,env:0} },
+  { sender:"मज़दूर संघ", role:"श्रम महासंघ", avatar:"✊", priority:"normal",
+    text:"4-दिन का कार्यसप्ताह लागू करें? उत्पादकता घटेगी पर कर्मचारी खुश होंगे।",
+    yes:{eco:-15,app:20,sec:0,env:5}, no:{eco:10,app:-15,sec:0,env:-5} },
+  { sender:"आदिवासी परिषद", role:"जनजातीय मामले", avatar:"🏹", priority:"normal",
+    text:"आदिवासी भूमि पर खनन रोकें? हज़ारों करोड़ का राजस्व जाएगा पर जनजातियाँ बचेंगी।",
+    yes:{eco:-20,app:10,sec:0,env:15}, no:{eco:20,app:-15,sec:0,env:-15} },
+  { sender:"LGBTQ+ अधिकार मंच", role:"नागरिक समाज", avatar:"🏳️‍🌈", priority:"low",
+    text:"समान विवाह को कानूनी मान्यता दें? रूढ़िवादी समूह तीखा विरोध करेंगे।",
+    yes:{eco:0,app:0,sec:-5,env:0}, no:{eco:0,app:-5,sec:5,env:0} },
+  { sender:"न्यायपालिका", role:"सर्वोच्च न्यायालय", avatar:"⚖️", priority:"urgent",
+    text:"सर्वोच्च न्यायालय ने एक प्रमुख सरकारी नीति को असंवैधानिक घोषित किया। क्या अनुपालन करें?",
+    yes:{eco:-10,app:10,sec:5,env:0}, no:{eco:5,app:-20,sec:-10,env:0} },
+  { sender:"सोशल मीडिया नियामक", role:"डिजिटल मंत्रालय", avatar:"📲", priority:"normal",
+    text:"विदेशी सोशल मीडिया कंपनियों को भारत में डेटा स्टोर करना अनिवार्य करें या बैन करें।",
+    yes:{eco:-5,app:5,sec:10,env:0}, no:{eco:5,app:-5,sec:-10,env:0} },
+  { sender:"भ्रष्टाचार निरोधक ब्यूरो", role:"सतर्कता आयोग", avatar:"🔍", priority:"urgent",
+    text:"एक वरिष्ठ मंत्री पर भ्रष्टाचार का आरोप है जो आपका करीबी सहयोगी भी है। क्या जाँच बिठाएं?",
+    yes:{eco:0,app:20,sec:-5,env:0}, no:{eco:5,app:-25,sec:5,env:0} },
+  { sender:"प्रवासी भारतीय मंच", role:"विदेश मंत्रालय", avatar:"🌐", priority:"low",
+    text:"विदेश में रह रहे भारतीयों को मतदान का अधिकार दें? लॉजिस्टिक्स जटिल होगा।",
+    yes:{eco:0,app:10,sec:-5,env:0}, no:{eco:0,app:-5,sec:5,env:0} },
+  { sender:"नागरिक समाज नेटवर्क", role:"नागरिक संगठन", avatar:"🤲", priority:"normal",
+    text:"NGO के लिए विदेशी फंडिंग पर पूरी तरह रोक लगाएं? विपक्ष और मीडिया हमला करेगा।",
+    yes:{eco:0,app:-15,sec:10,env:0}, no:{eco:0,app:10,sec:-5,env:0} },
+  { sender:"सांसद आचार समिति", role:"संसद", avatar:"🏛️", priority:"normal",
+    text:"सांसदों के वेतन और भत्ते 100% बढ़ाएं ताकि भ्रष्टाचार कम हो? जनता नाराज़ होगी।",
+    yes:{eco:-10,app:-20,sec:5,env:0}, no:{eco:5,app:15,sec:-5,env:0} },
+
+  // === विदेश नीति ===
+  { sender:"विदेश मंत्री", role:"विदेश मंत्रालय", avatar:"🌍", priority:"urgent",
+    text:"एक शत्रु देश शांति वार्ता चाहता है। क्या बिना शर्त बातचीत करें?",
+    yes:{eco:5,app:10,sec:-10,env:0}, no:{eco:0,app:-5,sec:10,env:0} },
+  { sender:"संयुक्त राष्ट्र दूत", role:"अंतरराष्ट्रीय सहयोग", avatar:"🇺🇳", priority:"normal",
+    text:"संयुक्त राष्ट्र शांति सेना में 10,000 सैनिक भेजें? प्रतिष्ठा बढ़ेगी पर सैन्य क्षमता कम होगी।",
+    yes:{eco:-10,app:15,sec:-10,env:0}, no:{eco:5,app:-10,sec:10,env:0} },
+  { sender:"व्यापार प्रतिनिधि", role:"वाणिज्य मंत्रालय", avatar:"🤝", priority:"normal",
+    text:"एक बड़े देश के साथ रणनीतिक साझेदारी करें? हमारी स्वायत्त नीतियाँ प्रभावित होंगी।",
+    yes:{eco:20,app:-5,sec:10,env:0}, no:{eco:-10,app:5,sec:-5,env:0} },
+  { sender:"शरणार्थी आयोग", role:"मानवाधिकार", avatar:"🏕️", priority:"urgent",
+    text:"एक युद्धग्रस्त देश से 2 लाख शरणार्थी आ रहे हैं। क्या मानवीय आधार पर स्वीकार करें?",
+    yes:{eco:-15,app:-5,sec:-10,env:0}, no:{eco:5,app:-15,sec:10,env:0} },
+  { sender:"अंतरिक्ष एजेंसी", role:"विज्ञान मंत्रालय", avatar:"🚀", priority:"normal",
+    text:"दूसरे देशों के साथ संयुक्त अंतरिक्ष स्टेशन बनाएं? ₹50,000 करोड़ खर्च पर अंतरराष्ट्रीय प्रतिष्ठा मिलेगी।",
+    yes:{eco:-20,app:15,sec:5,env:0}, no:{eco:5,app:-10,sec:-5,env:0} },
+  { sender:"राजदूत परिषद", role:"विदेश सेवा", avatar:"🏛️", priority:"low",
+    text:"एक तानाशाह देश के साथ व्यापारिक संबंध बढ़ाएं? आर्थिक फायदा है पर नैतिक सवाल उठेंगे।",
+    yes:{eco:20,app:-15,sec:5,env:0}, no:{eco:-10,app:10,sec:-5,env:0} },
+  { sender:"वीज़ा नीति विभाग", role:"गृह मंत्रालय", avatar:"📄", priority:"low",
+    text:"एशिया के सभी देशों के लिए वीज़ा-मुक्त यात्रा लागू करें। पर्यटन और व्यापार बढ़ेगा।",
+    yes:{eco:15,app:10,sec:-10,env:0}, no:{eco:-5,app:-5,sec:10,env:0} },
+  { sender:"परमाणु ऊर्जा आयोग", role:"रक्षा मंत्रालय", avatar:"⚛️", priority:"urgent",
+    text:"एक दुश्मन देश परमाणु हथियार बना रहा है। क्या हम भी परमाणु परीक्षण करके जवाब दें?",
+    yes:{eco:-10,app:5,sec:25,env:-15}, no:{eco:5,app:-5,sec:-15,env:10} },
+  { sender:"G20 शेरपा", role:"अंतरराष्ट्रीय मंच", avatar:"🌐", priority:"normal",
+    text:"G20 की अध्यक्षता मिली है। क्या भव्य समारोह पर ₹20,000 करोड़ खर्च करें?",
+    yes:{eco:-10,app:15,sec:5,env:-5}, no:{eco:5,app:-5,sec:-5,env:5} },
+  { sender:"युद्ध पीड़ित सहायता संस्था", role:"मानवाधिकार", avatar:"🕊️", priority:"normal",
+    text:"एक पड़ोसी देश के युद्ध पीड़ितों को ₹5,000 करोड़ की सहायता भेजें? देश में गरीबी भी है।",
+    yes:{eco:-10,app:10,sec:5,env:0}, no:{eco:5,app:-5,sec:-5,env:0} },
+  { sender:"सांस्कृतिक आदान-प्रदान बोर्ड", role:"विदेश मंत्रालय", avatar:"🎭", priority:"low",
+    text:"दुश्मन देश के साथ क्रिकेट श्रृंखला खेलें? जनता चाहती है पर सेना का विरोध है।",
+    yes:{eco:10,app:20,sec:-15,env:0}, no:{eco:-5,app:-10,sec:15,env:0} },
+  { sender:"बहुपक्षीय वित्त मंत्री", role:"वित्त मंत्रालय", avatar:"🏦", priority:"normal",
+    text:"IMF से ₹5 लाख करोड़ का कर्ज़ लें? अर्थव्यवस्था बचेगी पर नीतियों में IMF का दखल होगा।",
+    yes:{eco:25,app:-10,sec:0,env:0}, no:{eco:-20,app:5,sec:0,env:0} },
+  { sender:"विदेशी निवेश बोर्ड", role:"वाणिज्य मंत्रालय", avatar:"💵", priority:"normal",
+    text:"रक्षा क्षेत्र में 100% विदेशी निवेश की अनुमति दें? राष्ट्रीय सुरक्षा बनाम आर्थिक वृद्धि।",
+    yes:{eco:20,app:-10,sec:-15,env:0}, no:{eco:-10,app:5,sec:15,env:0} },
+  { sender:"विश्व व्यापार संगठन दूत", role:"व्यापार वार्ता", avatar:"📊", priority:"normal",
+    text:"WTO में एक ऐसे प्रस्ताव का समर्थन करें जो हमारे किसानों को नुकसान पहुँचाए पर वैश्विक व्यापार बढ़े।",
+    yes:{eco:15,app:-15,sec:0,env:-5}, no:{eco:-10,app:10,sec:0,env:5} },
+  { sender:"दक्षिण एशिया शिखर सम्मेलन", role:"क्षेत्रीय कूटनीति", avatar:"🗺️", priority:"low",
+    text:"पड़ोसी देशों के साथ मुक्त व्यापार क्षेत्र बनाएं? स्थानीय उद्योग की चुनौतियाँ बढ़ेंगी।",
+    yes:{eco:15,app:-5,sec:10,env:0}, no:{eco:-5,app:5,sec:-10,env:0} },
+
+  // === तकनीक एवं भविष्य ===
+  { sender:"AI नीति आयोग", role:"नीति आयोग", avatar:"🤖", priority:"normal",
+    text:"सरकारी नौकरियों में AI से स्वचालन करें? 20 लाख सरकारी कर्मचारियों की नौकरी जाएगी पर बचत होगी।",
+    yes:{eco:25,app:-30,sec:0,env:0}, no:{eco:-5,app:20,sec:0,env:0} },
+  { sender:"5G नीति विभाग", role:"दूरसंचार मंत्रालय", avatar:"📡", priority:"normal",
+    text:"एक विवादित विदेशी कंपनी के सस्ते 5G उपकरण लगाएं? साइबर जासूसी का खतरा है।",
+    yes:{eco:15,app:10,sec:-20,env:0}, no:{eco:-10,app:-5,sec:15,env:0} },
+  { sender:"स्टार्टअप भारत", role:"उद्योग नीति", avatar:"💡", priority:"low",
+    text:"युवा उद्यमियों के लिए ₹1 लाख करोड़ का स्टार्टअप फंड बनाएं। रिटर्न की कोई गारंटी नहीं।",
+    yes:{eco:-15,app:20,sec:0,env:0}, no:{eco:5,app:-10,sec:0,env:0} },
+  { sender:"डेटा सुरक्षा प्राधिकरण", role:"डिजिटल मंत्रालय", avatar:"🔒", priority:"normal",
+    text:"नागरिकों का डेटा सरकार को बेचने की अनुमति दें? ₹50,000 करोड़ आएंगे पर गोपनीयता खत्म होगी।",
+    yes:{eco:20,app:-25,sec:5,env:0}, no:{eco:-5,app:15,sec:-5,env:0} },
+  { sender:"रोबोटिक्स उद्योग संघ", role:"औद्योगिक नीति", avatar:"⚙️", priority:"low",
+    text:"कारखानों में रोबोट पर कोई टैक्स न लगाएं? उत्पादकता बढ़ेगी पर मज़दूर बेरोज़गार होंगे।",
+    yes:{eco:20,app:-15,sec:0,env:5}, no:{eco:-5,app:15,sec:0,env:-5} },
+  { sender:"ड्रोन नीति विभाग", role:"नागरिक उड्डयन", avatar:"🚁", priority:"low",
+    text:"व्यावसायिक ड्रोन डिलीवरी की पूर्ण अनुमति दें? गोपनीयता और सुरक्षा के सवाल उठेंगे।",
+    yes:{eco:15,app:10,sec:-10,env:5}, no:{eco:-5,app:-5,sec:10,env:-5} },
+  { sender:"साइबर युद्ध विभाग", role:"रक्षा मंत्रालय", avatar:"💻", priority:"urgent",
+    text:"एक दुश्मन देश की बुनियादी ढाँचे पर साइबर हमला करने की क्षमता विकसित करें।",
+    yes:{eco:-10,app:5,sec:20,env:0}, no:{eco:5,app:-5,sec:-10,env:0} },
+  { sender:"इंटरनेट फ्रीडम फाउंडेशन", role:"नागरिक समाज", avatar:"🌐", priority:"normal",
+    text:"सरकार इंटरनेट की गति पर नियंत्रण रखे ताकि 'राष्ट्रविरोधी' सामग्री रोकी जाए।",
+    yes:{eco:0,app:-15,sec:15,env:0}, no:{eco:5,app:10,sec:-10,env:0} },
+  { sender:"इलेक्ट्रिक वाहन परिषद", role:"परिवहन मंत्रालय", avatar:"🚗", priority:"normal",
+    text:"2030 तक सभी पेट्रोल-डीज़ल वाहन बंद करने का कानून बनाएं। ऑटो उद्योग भड़केगा।",
+    yes:{eco:-15,app:-10,sec:0,env:30}, no:{eco:10,app:5,sec:0,env:-15} },
+  { sender:"बायोटेक्नोलॉजी परिषद", role:"विज्ञान मंत्रालय", avatar:"🧬", priority:"low",
+    text:"मानव क्लोनिंग अनुसंधान की अनुमति दें? वैज्ञानिक प्रगति होगी पर नैतिक विवाद उठेगा।",
+    yes:{eco:5,app:-10,sec:0,env:-5}, no:{eco:0,app:5,sec:5,env:5} },
+  { sender:"मेटावर्स नीति समिति", role:"डिजिटल भारत", avatar:"🥽", priority:"low",
+    text:"सरकारी सेवाएँ मेटावर्स में देने की शुरुआत करें। ₹15,000 करोड़ का निवेश होगा।",
+    yes:{eco:-10,app:10,sec:0,env:0}, no:{eco:5,app:-5,sec:0,env:0} },
+  { sender:"साइंस फंडिंग काउंसिल", role:"विज्ञान मंत्रालय", avatar:"🔭", priority:"low",
+    text:"मंगल अभियान पर ₹30,000 करोड़ खर्च करें। वैज्ञानिक उत्साह बढ़ेगा पर आलोचक नाराज़ होंगे।",
+    yes:{eco:-15,app:10,sec:0,env:0}, no:{eco:5,app:-5,sec:0,env:5} },
+  { sender:"क्वांटम कम्प्यूटिंग केंद्र", role:"विज्ञान अनुसंधान", avatar:"⚛️", priority:"low",
+    text:"क्वांटम कम्प्यूटिंग पर ₹20,000 करोड़ का राष्ट्रीय मिशन शुरू करें।",
+    yes:{eco:-15,app:5,sec:10,env:0}, no:{eco:5,app:-5,sec:-5,env:0} },
+  { sender:"ब्लॉकचेन मंत्रालय", role:"डिजिटल गवर्नेंस", avatar:"🔗", priority:"low",
+    text:"सभी सरकारी रिकॉर्ड ब्लॉकचेन पर स्थानांतरित करें। भ्रष्टाचार घटेगा पर लागत ज़्यादा होगी।",
+    yes:{eco:-10,app:10,sec:5,env:0}, no:{eco:5,app:-5,sec:-5,env:0} },
+  { sender:"स्वचालन नीति समिति", role:"श्रम मंत्रालय", avatar:"🏭", priority:"normal",
+    text:"स्वचालन से बेरोज़गार हुए श्रमिकों के लिए 'रोबोट टैक्स' लगाएं और पुनर्प्रशिक्षण दें?",
+    yes:{eco:-10,app:20,sec:0,env:0}, no:{eco:10,app:-15,sec:0,env:0} },
+
+  // === अजीब एवं असामान्य ===
+  { sender:"राष्ट्रीय प्रतीक समिति", role:"संस्कृति मंत्रालय", avatar:"🦚", priority:"low",
+    text:"राष्ट्रीय पक्षी मोर की जगह बाज़ को रखने का प्रस्ताव है जो 'शक्ति' का प्रतीक है।",
+    yes:{eco:0,app:-10,sec:5,env:-5}, no:{eco:0,app:5,sec:-5,env:5} },
+  { sender:"मौसम विभाग", role:"विज्ञान मंत्रालय", avatar:"🌩️", priority:"normal",
+    text:"बादलों में कृत्रिम बारिश कराने की 'क्लाउड सीडिंग' परियोजना पर ₹5,000 करोड़ खर्च करें।",
+    yes:{eco:-5,app:10,sec:0,env:10}, no:{eco:5,app:-5,sec:0,env:-5} },
+  { sender:"राष्ट्रीय पुस्तकालय", role:"संस्कृति मंत्रालय", avatar:"📖", priority:"low",
+    text:"देश की सभी पुस्तकों को डिजिटल करने पर ₹8,000 करोड़ खर्च होंगे पर प्रकाशक नाराज़ होंगे।",
+    yes:{eco:-5,app:10,sec:0,env:5}, no:{eco:5,app:-5,sec:0,env:-5} },
+  { sender:"फिल्म सेंसर बोर्ड", role:"सूचना मंत्रालय", avatar:"🎬", priority:"low",
+    text:"फिल्म सेंसरशिप पूरी तरह खत्म करें? रचनात्मकता बढ़ेगी पर 'आपत्तिजनक' सामग्री भी आएगी।",
+    yes:{eco:5,app:10,sec:-5,env:0}, no:{eco:0,app:-5,sec:5,env:0} },
+  { sender:"भाषा आयोग", role:"शिक्षा मंत्रालय", avatar:"🗣️", priority:"low",
+    text:"अंग्रेज़ी को राष्ट्रीय भाषा का दर्जा दें? हिंदी और क्षेत्रीय भाषाओं के समर्थक भड़केंगे।",
+    yes:{eco:10,app:-20,sec:0,env:0}, no:{eco:-5,app:10,sec:0,env:0} },
+  { sender:"राष्ट्रीय संगीत अकादमी", role:"संस्कृति मंत्रालय", avatar:"🎵", priority:"low",
+    text:"शास्त्रीय संगीत को स्कूलों में अनिवार्य विषय बनाएं? शिक्षक और बजट की कमी है।",
+    yes:{eco:-5,app:5,sec:0,env:0}, no:{eco:5,app:-5,sec:0,env:0} },
+  { sender:"पाककला परिषद", role:"संस्कृति मंत्रालय", avatar:"🍛", priority:"low",
+    text:"एक विशिष्ट व्यंजन को 'राष्ट्रीय भोजन' घोषित करें? क्षेत्रीय प्रतिद्वंद्विता भड़केगी।",
+    yes:{eco:0,app:-5,sec:0,env:0}, no:{eco:0,app:5,sec:0,env:0} },
+  { sender:"अंतरिक्ष पर्यटन बोर्ड", role:"नागरिक उड्डयन", avatar:"🌠", priority:"low",
+    text:"अमीर लोगों के लिए अंतरिक्ष पर्यटन की अनुमति दें? ₹10,000 करोड़ का राजस्व संभव है।",
+    yes:{eco:10,app:-5,sec:0,env:-5}, no:{eco:-5,app:5,sec:0,env:5} },
+  { sender:"राष्ट्रीय योग आयोग", role:"आयुष मंत्रालय", avatar:"🧘", priority:"low",
+    text:"सरकारी कर्मचारियों के लिए दैनिक योग अनिवार्य करें। कुछ कर्मचारी धार्मिक आपत्ति जता रहे हैं।",
+    yes:{eco:0,app:-5,sec:5,env:0}, no:{eco:0,app:5,sec:-5,env:0} },
+  { sender:"पर्वतारोहण संघ", role:"खेल मंत्रालय", avatar:"🏔️", priority:"low",
+    text:"माउंट एवरेस्ट पर जाने के लिए राष्ट्रीय परमिट प्रणाली शुरू करें ताकि पर्यावरण बचे।",
+    yes:{eco:-5,app:5,sec:0,env:15}, no:{eco:5,app:-5,sec:0,env:-10} },
+  { sender:"गौ संरक्षण समिति", role:"पशुपालन मंत्रालय", avatar:"🐄", priority:"normal",
+    text:"गायों के लिए राष्ट्रीय आश्रय स्थल बनाने पर ₹10,000 करोड़ खर्च होंगे।",
+    yes:{eco:-10,app:-5,sec:0,env:5}, no:{eco:5,app:0,sec:0,env:-5} },
+  { sender:"रात्रि अर्थव्यवस्था आयोग", role:"वाणिज्य मंत्रालय", avatar:"🌙", priority:"low",
+    text:"24 घंटे दुकानें, रेस्तरां और मनोरंजन खोलने की अनुमति दें? नींद और स्वास्थ्य प्रभावित होगा।",
+    yes:{eco:15,app:10,sec:-5,env:0}, no:{eco:-5,app:-5,sec:5,env:5} },
+  { sender:"भिखारी पुनर्वास बोर्ड", role:"सामाजिक न्याय", avatar:"🤲", priority:"low",
+    text:"सार्वजनिक स्थानों पर भीख माँगने पर प्रतिबंध लगाएं और भिखारियों को पुनर्वास केंद्र भेजें।",
+    yes:{eco:0,app:-10,sec:10,env:0}, no:{eco:0,app:5,sec:-5,env:0} },
+  { sender:"टाइम ज़ोन आयोग", role:"विज्ञान मंत्रालय", avatar:"🕐", priority:"low",
+    text:"देश को दो टाइम ज़ोन में बाँटें? पूर्वी राज्यों की माँग है पर राष्ट्रीय एकता पर सवाल उठेगा।",
+    yes:{eco:0,app:-5,sec:-5,env:0}, no:{eco:0,app:5,sec:5,env:0} },
+  { sender:"अंधविश्वास निरोधक समिति", role:"शिक्षा मंत्रालय", avatar:"🔮", priority:"low",
+    text:"अंधविश्वास विरोधी कानून बनाएं जो तांत्रिकों और ढोंगी बाबाओं पर कार्रवाई करे।",
+    yes:{eco:0,app:-5,sec:10,env:0}, no:{eco:5,app:5,sec:-5,env:0} },
+];
+
+
+// Stat meta (Hindi labels)
+const statMeta = {
+  eco: { label:'अर्थव्यवस्था', el:'stat-eco', fill:'fill-eco', val:'val-eco', icon:'💰', color:'var(--eco)' },
+  app: { label:'जनसमर्थन',    el:'stat-app', fill:'fill-app', val:'val-app', icon:'👥', color:'var(--app)' },
+  sec: { label:'सुरक्षा',      el:'stat-sec', fill:'fill-sec', val:'val-sec', icon:'🛡️', color:'var(--sec)' },
+  env: { label:'पर्यावरण',    el:'stat-env', fill:'fill-env', val:'val-env', icon:'🌿', color:'var(--env)' },
+};
+
+// Priority label map
+const priorityLabel = { urgent:'अत्यावश्यक', normal:'सामान्य', low:'कम' };
+
+function startGame() {
+  document.getElementById('intro-screen').style.display = 'none';
+  loadNextEvent();
+}
+
+function updateUI() {
+  for (const [key, m] of Object.entries(statMeta)) {
+    const v = stats[key];
+    document.getElementById(m.fill).style.width = v + '%';
+    document.getElementById(m.val).innerText = v;
+    const el = document.getElementById(m.el);
+    el.classList.remove('danger', 'warning');
+    if (v <= 15) el.classList.add('danger');
+    else if (v <= 25 || v >= 85) el.classList.add('warning');
+  }
+  document.getElementById('days').innerText = days;
+  if (achievements[days]) {
+    showAchievement('🏅 ' + achievements[days]);
+    soundAchievement();
+  }
+  // Check 100-day warrior win
+  if (days >= 100 && !warriorWinShown) {
+    warriorWinShown = true;
+    setTimeout(() => showWarriorWin(), 700);
+  }
+}
+
+function showToasts(impact) {
+  const area = document.getElementById('toast-area');
+  area.innerHTML = '';
+  const changes = Object.entries(impact).filter(([,v]) => v !== 0);
+  changes.forEach(([key, val]) => {
+    const m = statMeta[key];
+    const t = document.createElement('div');
+    t.className = `toast ${val > 0 ? 'pos' : 'neg'}`;
+    t.innerHTML = `${m.icon} ${m.label} ${val > 0 ? '+' : ''}${val}`;
+    area.appendChild(t);
+    requestAnimationFrame(() => { t.classList.add('show'); });
+    if (val > 0) soundToastPos(); else soundToastNeg();
+  });
+  setTimeout(() => { area.innerHTML = ''; }, 1800);
+}
+
+function showAchievement(text) {
+  const el = document.getElementById('achievement');
+  document.getElementById('achievement-text').innerText = text;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 3000);
+}
+
+function checkGameOver() {
+  let reason = "";
+  if (stats.eco <= 0) reason = "खज़ाना खाली हो गया और देश दिवालिया हो गया। राजधानी में दंगे भड़क उठे और आपको निर्वासित होना पड़ा।";
+  else if (stats.app <= 0) reason = "जनसमर्थन शून्य हो गया। लोग संसद की ओर मार्च करने लगे और आपके अपने अंगरक्षकों ने आपको बाहर का रास्ता दिखाया।";
+  else if (stats.sec <= 0) reason = "सेना बिखर गई। एक पड़ोसी ताकत ने आक्रमण किया और कुछ ही घंटों में आपकी सरकार गिर गई।";
+  else if (stats.env <= 0) reason = "पर्यावरण पूरी तरह नष्ट हो गया। ज़हरीली हवा और पानी से बड़े पैमाने पर पलायन हुआ। संयुक्त राष्ट्र ने देश को रहने के लिए अयोग्य घोषित किया।";
+  else if (stats.eco >= 100) reason = "कॉर्पोरेट घराने इतने शक्तिशाली हो गए कि उन्होंने सरकार खरीद ली और आपको बोर्डरूम वोट से हटा दिया।";
+  else if (stats.app >= 100) reason = "लोगों ने आपको इतना प्यार किया कि वे आपको सम्राट घोषित करना चाहते थे। वैश्विक लोकतंत्र गठबंधन ने हस्तक्षेप करके आपको जबरन हटा दिया।";
+  else if (stats.sec >= 100) reason = "सेना अजेय बल बन गई। जनरलों ने तख्तापलट किया और खुद सत्ता पर काबिज हो गए, आपकी ताकत बढ़ाने के लिए शुक्रिया कहते हुए।";
+  else if (stats.env >= 100) reason = "पर्यावरण के नाम पर हर उद्योग बंद कर दिया गया। आर्थिक पतन हुआ और आपको उस जंगल में निर्वासित कर दिया गया जिसे आपने बड़े प्यार से संरक्षित किया था।";
+
+  if (reason) {
+    document.getElementById('go-days').innerText = days;
+    document.getElementById('go-reason').innerText = reason;
+    document.getElementById('game-over').style.display = 'flex';
+    soundGameOver();
+    return true;
+  }
+  return false;
+}
+
+function getUnusedEvent() {
+  if (usedIndices.length >= events.length) usedIndices = [];
+  let idx;
+  do { idx = Math.floor(Math.random() * events.length); }
+  while (usedIndices.includes(idx));
+  usedIndices.push(idx);
+  return events[idx];
+}
+
+function loadNextEvent() {
+  currentEvent = getUnusedEvent();
+  const card = document.getElementById('dilemma-card');
+  card.classList.remove('entering', 'leaving');
+  void card.offsetWidth;
+  card.classList.add('entering');
+  soundCardSlide();
+
+  document.getElementById('card-avatar').innerText = currentEvent.avatar;
+  document.getElementById('card-role').innerText = currentEvent.role;
+  document.getElementById('card-sender').innerText = currentEvent.sender;
+  document.getElementById('card-problem').innerText = currentEvent.text;
+
+  const pEl = document.getElementById('card-priority');
+  pEl.className = 'priority-badge';
+  const p = currentEvent.priority || 'normal';
+  pEl.classList.add(`priority-${p}`);
+  pEl.innerText = priorityLabel[p] || p;
+
+  const stamp = document.getElementById('stamp');
+  stamp.className = 'stamp';
+
+  buildImpactPreview();
+}
+
+function buildImpactPreview() {
+  const area = document.getElementById('impact-preview');
+  area.innerHTML = '';
+  const e = currentEvent;
+  ['eco','app','sec','env'].forEach(k => {
+    const yesVal = e.yes[k], noVal = e.no[k];
+    if (yesVal === 0 && noVal === 0) return;
+    const m = statMeta[k];
+    const tag = document.createElement('span');
+    tag.className = 'impact-tag';
+    tag.style.background = m.color + '22';
+    tag.style.color = m.color;
+    tag.style.border = `1px solid ${m.color}44`;
+    tag.innerText = `${m.icon} ${m.label}`;
+    area.appendChild(tag);
+  });
+}
+
+function makeDecision(choice) {
+  if (!canClick || !currentEvent) return;
+  canClick = false;
+
+  // Play sound for decision
+  if (choice === 'yes') soundApprove(); else soundReject();
+
+  const stamp = document.getElementById('stamp');
+  stamp.className = `stamp ${choice === 'yes' ? 'approve' : 'reject'} visible`;
+  stamp.innerText = choice === 'yes' ? 'स्वीकृत' : 'अस्वीकृत';
+
+  const impact = currentEvent[choice];
+  for (const k of ['eco','app','sec','env']) {
+    stats[k] = Math.max(0, Math.min(100, stats[k] + (impact[k] || 0)));
+  }
+  days++;
+  updateUI();
+  showToasts(impact);
+
+  // Danger warning sound if any stat is low
+  const anyDanger = Object.values(stats).some(v => v <= 15);
+  if (anyDanger) setTimeout(soundDanger, 400);
+
+  setTimeout(() => {
+    if (!checkGameOver()) {
+      const card = document.getElementById('dilemma-card');
+      card.classList.add('leaving');
+      setTimeout(() => { loadNextEvent(); canClick = true; }, 320);
+    }
+  }, 600);
+}
+
+// ======== WARRIOR WIN ========
+function showWarriorWin() {
+  const win = document.getElementById('warrior-win');
+  win.style.display = 'flex';
+  soundWarriorWin();
+  spawnParticles();
+}
+
+function continueAfterWin() {
+  document.getElementById('warrior-win').style.display = 'none';
+  canClick = true;
+}
+
+function spawnParticles() {
+  const container = document.getElementById('warrior-particles');
+  const colors = ['#ffd700','#ff8c00','#ff4500','#ffa500','#fff176','#ffeb3b'];
+  for (let i = 0; i < 40; i++) {
+    const p = document.createElement('div');
+    p.className = 'warrior-particle';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.background = colors[Math.floor(Math.random() * colors.length)];
+    p.style.width = p.style.height = (4 + Math.random() * 8) + 'px';
+    p.style.animationDuration = (3 + Math.random() * 4) + 's';
+    p.style.animationDelay = (Math.random() * 2) + 's';
+    p.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+    container.appendChild(p);
+  }
+}
+
+// Keyboard support
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft'  || e.key === 'n') makeDecision('no');
+  if (e.key === 'ArrowRight' || e.key === 'y') makeDecision('yes');
+});
+</script>
+</body>
+</html>
